@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>填报记录管理 - 心理中心（校医院）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: OPPOSans, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #FAFAFA; color: #3C444F; }
+        .sidebar { width: 240px; min-height: 100vh; background: #1E293B; position: fixed; left: 0; top: 0; bottom: 0; z-index: 40; display: flex; flex-direction: column; }
+        .main-content { margin-left: 240px; min-height: 100vh; background: #FAFAFA; }
+        .nav-item { display: flex; align-items: center; padding: 12px 20px; color: #94A3B8; font-size: 14px; transition: all 0.2s; border-left: 3px solid transparent; text-decoration: none; }
+        .nav-item:hover { color: #E2E8F0; background: rgba(255,255,255,0.05); }
+        .nav-item.active { color: #FFFFFF; background: rgba(48,135,204,0.15); border-left-color: #3087CC; }
+        .nav-item i { width: 20px; text-align: center; margin-right: 12px; font-size: 15px; }
+        .form-input { padding: 8px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #3C444F; background: #fff; transition: border-color 0.2s; outline: none; font-family: inherit; }
+        .form-input:focus { border-color: #3087CC; box-shadow: 0 0 0 3px rgba(48,135,204,0.1); }
+        .form-input::placeholder { color: #9096A2; }
+        select.form-input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239096A2' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; padding-right: 28px; }
+        .badge { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+        .badge-green { background: #E8FCF4; color: #1BB975; }
+        .badge-blue { background: #E3F1F9; color: #3087CC; }
+        .badge-orange { background: #FFF5E5; color: #F29100; }
+        .badge-red { background: #FCE8EA; color: #DF2027; }
+        .page-btn { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 13px; color: #696F7D; cursor: pointer; transition: all 0.2s; background: #fff; }
+        .page-btn:hover { border-color: #3087CC; color: #3087CC; }
+        .page-btn.active { background: #3087CC; color: #fff; border-color: #3087CC; }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+        <div class="px-5 py-6 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-[#3087CC] flex items-center justify-center">
+                    <i class="fa-solid fa-hospital text-white text-sm"></i>
+                </div>
+                <div>
+                    <div class="text-white font-semibold text-[15px]">心理中心（校医院）</div>
+                    <div class="text-[#64748B] text-xs mt-0.5">校医院端</div>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 py-4">
+            <a href="hospital-dashboard.html" class="nav-item"><i class="fa-solid fa-chart-line"></i>数据看板</a>
+            <a href="hospital-report-list.html" class="nav-item active"><i class="fa-solid fa-table-list"></i>填报记录</a>
+            <a href="hospital-warning-list.html" class="nav-item"><i class="fa-solid fa-triangle-exclamation"></i>预警学生</a>
+        </nav>
+        <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-8 h-8 rounded-full bg-[#3087CC] flex items-center justify-center text-white text-xs font-bold">向</div>
+                <div><div class="text-white text-sm">向慧 · 精神科</div></div>
+            </div>
+            <a href="../index.html" class="flex items-center gap-2 text-[#64748B] text-xs hover:text-[#94A3B8] transition-colors">
+                <i class="fa-solid fa-arrow-left"></i>返回导航页
+            </a>
+        </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <header class="bg-white px-8 py-5 flex items-center justify-between border-b border-gray-100">
+            <h1 class="text-lg font-semibold text-[#3C444F]">填报记录管理</h1>
+            <a href="hospital-report-form.html" class="inline-flex items-center gap-2 px-4 py-2 bg-[#3087CC] text-white rounded-lg text-sm font-medium hover:bg-[#006DAD] transition-colors shadow-sm">
+                <i class="fa-solid fa-plus"></i>新建填报
+            </a>
+        </header>
+
+        <div class="p-8">
+            <!-- 筛选栏 -->
+            <div class="bg-white rounded-lg p-5 shadow-sm mb-6">
+                <div class="flex items-center gap-4 flex-wrap">
+                    <input type="text" class="form-input w-52" placeholder="搜索姓名/身份证号...">
+                    <input type="date" class="form-input" value="2025-05-01">
+                    <span class="text-[#9096A2] text-sm">至</span>
+                    <input type="date" class="form-input" value="2025-05-18">
+                    <select class="form-input">
+                        <option value="">风险等级</option>
+                        <option>低风险</option>
+                        <option>中风险</option>
+                        <option>高风险</option>
+                        <option>极高风险</option>
+                    </select>
+                    <select class="form-input">
+                        <option value="">是否预警</option>
+                        <option>是</option>
+                        <option>否</option>
+                    </select>
+                    <button class="inline-flex items-center gap-1.5 px-4 py-2 bg-[#3087CC] text-white rounded-lg text-sm hover:bg-[#006DAD] transition-colors">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>搜索
+                    </button>
+                    <button class="inline-flex items-center gap-1.5 px-4 py-2 border border-[#1BB975] text-[#1BB975] rounded-lg text-sm hover:bg-[#E8FCF4] transition-colors">
+                        <i class="fa-solid fa-file-export text-xs"></i>导出
+                    </button>
+                </div>
+            </div>
+
+            <!-- 数据表格 -->
+            <div class="bg-white rounded-lg shadow-sm">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-[#F8FAFC]">
+                                <th class="text-left px-5 py-3 text-[#696F7D] font-medium">序号</th>
+                                <th class="text-left px-5 py-3 text-[#696F7D] font-medium">时间</th>
+                                <th class="text-left px-5 py-3 text-[#696F7D] font-medium">姓名</th>
+                                <th class="text-left px-5 py-3 text-[#696F7D] font-medium">人员类别</th>
+                                <th class="text-left px-5 py-3 text-[#696F7D] font-medium">诊断</th>
+                                <th class="text-left px-5 py-3 text-[#696F7D] font-medium">就诊医生</th>
+                                <th class="text-left px-5 py-3 text-[#696F7D] font-medium">风险等级</th>
+                                <th class="text-left px-5 py-3 text-[#696F7D] font-medium">是否预警</th>
+                                <th class="text-left px-5 py-3 text-[#696F7D] font-medium">反馈状态</th>
+                                <th class="text-left px-5 py-3 text-[#696F7D] font-medium">操作</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-50">
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-5 py-3.5 text-[#9096A2]">1</td>
+                                <td class="px-5 py-3.5">2025-05-18 09:30</td>
+                                <td class="px-5 py-3.5 font-medium">张思远</td>
+                                <td class="px-5 py-3.5">学生</td>
+                                <td class="px-5 py-3.5">抑郁发作</td>
+                                <td class="px-5 py-3.5">向慧</td>
+                                <td class="px-5 py-3.5"><span class="badge badge-orange">高风险</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-red">是</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-orange">待反馈</span></td>
+                                <td class="px-5 py-3.5"><a href="hospital-report-detail.html" class="text-[#3087CC] hover:text-[#006DAD] text-sm">查看详情</a></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-5 py-3.5 text-[#9096A2]">2</td>
+                                <td class="px-5 py-3.5">2025-05-18 10:15</td>
+                                <td class="px-5 py-3.5 font-medium">李雨桐</td>
+                                <td class="px-5 py-3.5">学生</td>
+                                <td class="px-5 py-3.5">焦虑状态</td>
+                                <td class="px-5 py-3.5">向慧</td>
+                                <td class="px-5 py-3.5"><span class="badge badge-blue">中风险</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-blue">是</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-green">已反馈</span></td>
+                                <td class="px-5 py-3.5"><a href="hospital-report-detail.html" class="text-[#3087CC] hover:text-[#006DAD] text-sm">查看详情</a></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-5 py-3.5 text-[#9096A2]">3</td>
+                                <td class="px-5 py-3.5">2025-05-18 11:00</td>
+                                <td class="px-5 py-3.5 font-medium">王浩然</td>
+                                <td class="px-5 py-3.5">学生</td>
+                                <td class="px-5 py-3.5">睡眠障碍</td>
+                                <td class="px-5 py-3.5">袁秀洪</td>
+                                <td class="px-5 py-3.5"><span class="badge badge-green">低风险</span></td>
+                                <td class="px-5 py-3.5"><span class="text-[#9096A2]">否</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-green">已反馈</span></td>
+                                <td class="px-5 py-3.5"><a href="hospital-report-detail.html" class="text-[#3087CC] hover:text-[#006DAD] text-sm">查看详情</a></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-5 py-3.5 text-[#9096A2]">4</td>
+                                <td class="px-5 py-3.5">2025-05-17 14:20</td>
+                                <td class="px-5 py-3.5 font-medium">陈思琪</td>
+                                <td class="px-5 py-3.5">学生</td>
+                                <td class="px-5 py-3.5">双相情感障碍</td>
+                                <td class="px-5 py-3.5">向慧</td>
+                                <td class="px-5 py-3.5"><span class="badge badge-red">极高风险</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-red">是</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-orange">待反馈</span></td>
+                                <td class="px-5 py-3.5"><a href="hospital-report-detail.html" class="text-[#3087CC] hover:text-[#006DAD] text-sm">查看详情</a></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-5 py-3.5 text-[#9096A2]">5</td>
+                                <td class="px-5 py-3.5">2025-05-17 16:00</td>
+                                <td class="px-5 py-3.5 font-medium">刘子涵</td>
+                                <td class="px-5 py-3.5">学生</td>
+                                <td class="px-5 py-3.5">焦虑抑郁状态</td>
+                                <td class="px-5 py-3.5">贺莹</td>
+                                <td class="px-5 py-3.5"><span class="badge badge-blue">中风险</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-blue">是</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-green">已反馈</span></td>
+                                <td class="px-5 py-3.5"><a href="hospital-report-detail.html" class="text-[#3087CC] hover:text-[#006DAD] text-sm">查看详情</a></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-5 py-3.5 text-[#9096A2]">6</td>
+                                <td class="px-5 py-3.5">2025-05-16 09:45</td>
+                                <td class="px-5 py-3.5 font-medium">赵雅婷</td>
+                                <td class="px-5 py-3.5">学生</td>
+                                <td class="px-5 py-3.5">强迫性障碍</td>
+                                <td class="px-5 py-3.5">王馥香</td>
+                                <td class="px-5 py-3.5"><span class="badge badge-blue">中风险</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-blue">是</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-green">已反馈</span></td>
+                                <td class="px-5 py-3.5"><a href="hospital-report-detail.html" class="text-[#3087CC] hover:text-[#006DAD] text-sm">查看详情</a></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-5 py-3.5 text-[#9096A2]">7</td>
+                                <td class="px-5 py-3.5">2025-05-16 11:30</td>
+                                <td class="px-5 py-3.5 font-medium">孙明轩</td>
+                                <td class="px-5 py-3.5">学生</td>
+                                <td class="px-5 py-3.5">ADHD</td>
+                                <td class="px-5 py-3.5">向慧</td>
+                                <td class="px-5 py-3.5"><span class="badge badge-green">低风险</span></td>
+                                <td class="px-5 py-3.5"><span class="text-[#9096A2]">否</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-green">已反馈</span></td>
+                                <td class="px-5 py-3.5"><a href="hospital-report-detail.html" class="text-[#3087CC] hover:text-[#006DAD] text-sm">查看详情</a></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-5 py-3.5 text-[#9096A2]">8</td>
+                                <td class="px-5 py-3.5">2025-05-15 10:00</td>
+                                <td class="px-5 py-3.5 font-medium">周欣怡</td>
+                                <td class="px-5 py-3.5">学生</td>
+                                <td class="px-5 py-3.5">进食障碍</td>
+                                <td class="px-5 py-3.5">袁秀洪</td>
+                                <td class="px-5 py-3.5"><span class="badge badge-orange">高风险</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-red">是</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-green">已反馈</span></td>
+                                <td class="px-5 py-3.5"><a href="hospital-report-detail.html" class="text-[#3087CC] hover:text-[#006DAD] text-sm">查看详情</a></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-5 py-3.5 text-[#9096A2]">9</td>
+                                <td class="px-5 py-3.5">2025-05-15 14:30</td>
+                                <td class="px-5 py-3.5 font-medium">吴天宇</td>
+                                <td class="px-5 py-3.5">职工</td>
+                                <td class="px-5 py-3.5">焦虑障碍</td>
+                                <td class="px-5 py-3.5">贺莹</td>
+                                <td class="px-5 py-3.5"><span class="badge badge-green">低风险</span></td>
+                                <td class="px-5 py-3.5"><span class="text-[#9096A2]">否</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-green">已反馈</span></td>
+                                <td class="px-5 py-3.5"><a href="hospital-report-detail.html" class="text-[#3087CC] hover:text-[#006DAD] text-sm">查看详情</a></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-5 py-3.5 text-[#9096A2]">10</td>
+                                <td class="px-5 py-3.5">2025-05-14 09:00</td>
+                                <td class="px-5 py-3.5 font-medium">郑凯文</td>
+                                <td class="px-5 py-3.5">学生</td>
+                                <td class="px-5 py-3.5">精神分裂症</td>
+                                <td class="px-5 py-3.5">向慧</td>
+                                <td class="px-5 py-3.5"><span class="badge badge-red">极高风险</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-red">是</span></td>
+                                <td class="px-5 py-3.5"><span class="badge badge-orange">待反馈</span></td>
+                                <td class="px-5 py-3.5"><a href="hospital-report-detail.html" class="text-[#3087CC] hover:text-[#006DAD] text-sm">查看详情</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- 分页器 -->
+                <div class="px-5 py-4 flex items-center justify-between border-t border-gray-100">
+                    <div class="text-sm text-[#9096A2]">共 <span class="text-[#3C444F] font-medium">86</span> 条记录，每页 <span class="text-[#3C444F] font-medium">10</span> 条</div>
+                    <div class="flex items-center gap-2">
+                        <button class="page-btn"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <span class="text-[#9096A2] text-sm px-1">...</span>
+                        <button class="page-btn">9</button>
+                        <button class="page-btn"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记录详情 - 后台管理系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @font-face { font-family: 'OPPOSans'; src: local('OPPOSans'); }
+        * { font-family: 'OPPOSans', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+
+        .sidebar {
+            width: 240px; min-height: 100vh; background: #1E293B;
+            position: fixed; left: 0; top: 0; bottom: 0; z-index: 40;
+        }
+        .main-content { margin-left: 240px; min-height: 100vh; background: #FAFAFA; }
+        .nav-item {
+            display: flex; align-items: center; padding: 12px 20px; color: #94A3B8;
+            font-size: 14px; transition: all 0.2s; border-left: 3px solid transparent; text-decoration: none;
+        }
+        .nav-item:hover { color: #E2E8F0; background: rgba(255,255,255,0.05); }
+        .nav-item.active { color: #FFFFFF; background: rgba(48,135,204,0.15); border-left-color: #3087CC; }
+        .nav-item i { width: 20px; text-align: center; margin-right: 12px; font-size: 15px; }
+
+        .info-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+        }
+        .info-item {
+            display: flex; flex-direction: column; gap: 4px;
+        }
+        .info-label { font-size: 13px; color: #9096A2; }
+        .info-value { font-size: 14px; color: #3C444F; font-weight: 500; }
+
+        .timeline-item { position: relative; padding-left: 28px; padding-bottom: 24px; }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-item::before {
+            content: ''; position: absolute; left: 6px; top: 24px; bottom: 0;
+            width: 2px; background: #E2E8F0;
+        }
+        .timeline-item:last-child::before { display: none; }
+        .timeline-dot {
+            position: absolute; left: 0; top: 6px;
+            width: 14px; height: 14px; border-radius: 50%;
+            background: #3087CC; border: 3px solid #E3F1F9;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 侧边栏 -->
+    <aside class="sidebar flex flex-col">
+        <div class="p-5 border-b border-gray-700">
+            <h1 class="text-white text-base font-bold">心理中心（校医院）</h1>
+            <p class="text-gray-400 text-xs mt-1">后台管理系统</p>
+        </div>
+        <nav class="flex-1 py-4">
+            <a href="admin-dashboard.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>数据看板
+            </a>
+            <a href="admin-records.html" class="nav-item active">
+                <i class="fa-solid fa-folder-open"></i>就诊记录
+            </a>
+            <a href="admin-warning.html" class="nav-item">
+                <i class="fa-solid fa-bell"></i>预警管理
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-700">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-bold">管</div>
+                <div>
+                    <div class="text-white text-sm">管理员</div>
+                    <div class="text-gray-400 text-xs">系统管理员</div>
+                </div>
+            </div>
+            <a href="../index.html" class="text-gray-400 text-xs hover:text-white transition flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i>返回导航页
+            </a>
+        </div>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 顶部 -->
+        <div class="bg-white border-b border-gray-200 px-8 py-5 flex items-center justify-between">
+            <div>
+                <div class="flex items-center gap-2 text-sm mb-2" style="color:#9096A2;">
+                    <a href="admin-records.html" class="hover:underline" style="color:#3087CC;">就诊记录</a>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                    <span>记录详情</span>
+                </div>
+                <h2 class="text-xl font-bold" style="color:#3C444F;">记录详情</h2>
+            </div>
+            <a href="admin-records.html" class="px-4 py-2 text-sm rounded-lg border flex items-center gap-2" style="color:#696F7D; border-color:#E2E8F0; text-decoration:none;">
+                <i class="fa-solid fa-arrow-left"></i>返回列表
+            </a>
+        </div>
+
+        <div class="p-8">
+            <!-- 患者头部卡片 -->
+            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-5">
+                        <div class="w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl font-bold" style="background:#3087CC;">张</div>
+                        <div>
+                            <div class="flex items-center gap-3">
+                                <h3 class="text-xl font-bold" style="color:#3C444F;">张同学</h3>
+                                <span class="px-3 py-1 rounded-full text-sm text-white font-bold" style="background:#DF2027;">极高风险</span>
+                            </div>
+                            <div class="flex items-center gap-4 mt-2 text-sm" style="color:#9096A2;">
+                                <span><i class="fa-solid fa-venus-mars mr-1"></i>男</span>
+                                <span><i class="fa-solid fa-cake-candles mr-1"></i>21岁</span>
+                                <span><i class="fa-solid fa-building-columns mr-1"></i>计算机学院 · 软件工程 · 2022级</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs px-2 py-1 rounded" style="background:#FCE8EA; color:#DF2027;"><i class="fa-solid fa-bell mr-1"></i>已预警</span>
+                        <span class="text-xs px-2 py-1 rounded" style="background:#FFF5E5; color:#F29100;">待反馈</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 信息区块 -->
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <!-- 基本信息 -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h4 class="font-bold text-base mb-5 flex items-center gap-2" style="color:#3C444F;">
+                        <i class="fa-solid fa-user" style="color:#3087CC;"></i>基本信息
+                    </h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">姓名</span>
+                            <span class="info-value">张同学</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">性别</span>
+                            <span class="info-value">男</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">年龄</span>
+                            <span class="info-value">21岁</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">人员类别</span>
+                            <span class="info-value">本科生</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">学院</span>
+                            <span class="info-value">计算机学院</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">专业</span>
+                            <span class="info-value">软件工程</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">年级</span>
+                            <span class="info-value">2022级</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">学号</span>
+                            <span class="info-value">2022****1234</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 诊疗信息 -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h4 class="font-bold text-base mb-5 flex items-center gap-2" style="color:#3C444F;">
+                        <i class="fa-solid fa-stethoscope" style="color:#3087CC;"></i>诊疗信息
+                    </h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">就诊日期</span>
+                            <span class="info-value">2025-05-15</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">就诊医生</span>
+                            <span class="info-value">向慧</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">诊断</span>
+                            <span class="info-value">焦虑障碍</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">是否首诊</span>
+                            <span class="info-value">否（第3次就诊）</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">是否预警</span>
+                            <span class="info-value" style="color:#DF2027;">是</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">就诊类型</span>
+                            <span class="info-value">复诊</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">病情变化</span>
+                            <span class="info-value">病情加重</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">共患病</span>
+                            <span class="info-value">无</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">TESS（药物不良反应）</span>
+                            <span class="info-value">失眠</span>
+                        </div>
+                        <div class="info-item col-span-2">
+                            <span class="info-label">医生备注</span>
+                            <span class="info-value">患者近期焦虑症状加重，出现失眠和注意力不集中，建议加强心理干预，每周复诊一次。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <!-- 风险评估 -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h4 class="font-bold text-base mb-5 flex items-center gap-2" style="color:#3C444F;">
+                        <i class="fa-solid fa-shield-halved" style="color:#3087CC;"></i>风险评估
+                    </h4>
+                    <div class="flex items-center gap-6 mb-5">
+                        <div class="flex-shrink-0">
+                            <div class="w-20 h-20 rounded-2xl flex items-center justify-center text-white text-2xl font-bold" style="background:#DF2027;">
+                                极高
+                            </div>
+                        </div>
+                        <div>
+                            <div class="text-sm mb-1" style="color:#696F7D;">当前风险等级</div>
+                            <div class="text-lg font-bold" style="color:#DF2027;">极高风险</div>
+                            <div class="text-xs mt-1" style="color:#9096A2;">评估时间：2025-05-15</div>
+                        </div>
+                    </div>
+                    <div class="info-grid mb-5">
+                        <div class="info-item">
+                            <span class="info-label">风险评估</span>
+                            <span class="info-value">自伤</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">资源</span>
+                            <span class="info-value">少</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 联系信息 -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h4 class="font-bold text-base mb-5 flex items-center gap-2" style="color:#3C444F;">
+                        <i class="fa-solid fa-address-book" style="color:#3087CC;"></i>联系信息
+                    </h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">手机号码</span>
+                            <span class="info-value">138****5678</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">紧急联系人</span>
+                            <span class="info-value">张先生（父亲）</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">紧急联系电话</span>
+                            <span class="info-value">139****8765</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">辅导员</span>
+                            <span class="info-value">刘老师</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">辅导员电话</span>
+                            <span class="info-value">135****4321</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">宿舍地址</span>
+                            <span class="info-value">南校区7栋512室</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 反馈记录 -->
+            <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                <h4 class="font-bold text-base mb-6 flex items-center gap-2" style="color:#3C444F;">
+                    <i class="fa-solid fa-comments" style="color:#3087CC;"></i>反馈记录
+                </h4>
+
+                <!-- 新增反馈输入区 -->
+                <div class="mb-6 p-4 rounded-lg" style="background:#F0F9FF; border:1px dashed #BADEF3;">
+                    <label class="block text-sm font-semibold mb-2" style="color:#3C444F;">
+                        <i class="fa-solid fa-pen-to-square" style="color:#3087CC;"></i> 新增反馈
+                    </label>
+                    <textarea id="feedbackInput" rows="4" class="w-full border rounded-lg p-3 text-sm resize-none focus:outline-none focus:ring-2" style="border-color:#E2E8F0; color:#3C444F;" placeholder="请输入对本条就诊记录的处理意见..." oninput="updateCharCount()"></textarea>
+                    <div class="flex items-center justify-between mt-2">
+                        <span id="charCount" class="text-xs" style="color:#9096A2;">0/500</span>
+                        <button onclick="submitFeedback()" style="background:#3087CC; color:white; padding:10px 24px; border-radius:8px; font-size:14px; border:none; cursor:pointer;">
+                            提交反馈
+                        </button>
+                    </div>
+                </div>
+
+                <div class="ml-2">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-bold" style="color:#3C444F;">李老师</span>
+                                    <span class="text-xs px-2 py-0.5 rounded" style="background:#E3F1F9; color:#3087CC;">心理中心</span>
+                                </div>
+                                <span class="text-xs" style="color:#9096A2;">2025-05-15 14:30</span>
+                            </div>
+                            <p class="text-sm" style="color:#696F7D;">该学生目前情绪状态需持续关注，建议每周复诊一次。已通知辅导员协同关注学生日常表现，如出现异常行为请及时上报。</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot" style="background:#1BB975; border-color:#E8FCF4;"></div>
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex items-center justify-between mb-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-bold" style="color:#3C444F;">李老师</span>
+                                    <span class="text-xs px-2 py-0.5 rounded" style="background:#E3F1F9; color:#3087CC;">心理中心</span>
+                                </div>
+                                <span class="text-xs" style="color:#9096A2;">2025-05-10 09:15</span>
+                            </div>
+                            <p class="text-sm" style="color:#696F7D;">已与辅导员沟通，安排心理咨询，持续跟进。学生本周情绪略有好转，但仍存在睡眠问题，建议继续用药并定期复查。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 操作按钮 -->
+            <div class="flex items-center gap-4">
+                <button class="px-6 py-2.5 text-sm rounded-lg border flex items-center gap-2" style="color:#696F7D; border-color:#E2E8F0;">
+                    <i class="fa-solid fa-file-export"></i>导出
+                </button>
+                <a href="admin-records.html" class="px-6 py-2.5 text-sm rounded-lg border flex items-center gap-2" style="color:#696F7D; border-color:#E2E8F0; text-decoration:none;">
+                    <i class="fa-solid fa-arrow-left"></i>返回列表
+                </a>
+            </div>
+        </div>
+    </main>
+
+<script>
+function updateCharCount() {
+    var input = document.getElementById('feedbackInput');
+    var count = document.getElementById('charCount');
+    var len = input.value.length;
+    if (len > 500) { input.value = input.value.substring(0, 500); len = 500; }
+    count.textContent = len + '/500';
+}
+function submitFeedback() {
+    var input = document.getElementById('feedbackInput');
+    if (!input.value.trim()) { alert('请输入反馈内容'); return; }
+    if (confirm('确认提交反馈？')) {
+        alert('反馈提交成功！');
+        input.value = '';
+        updateCharCount();
+    }
+}
+</script>
+</body>
+</html>

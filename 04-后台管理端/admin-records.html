@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>就诊记录管理 - 后台管理系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @font-face { font-family: 'OPPOSans'; src: local('OPPOSans'); }
+        * { font-family: 'OPPOSans', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+
+        .sidebar {
+            width: 240px; min-height: 100vh; background: #1E293B;
+            position: fixed; left: 0; top: 0; bottom: 0; z-index: 40;
+        }
+        .main-content { margin-left: 240px; min-height: 100vh; background: #FAFAFA; }
+        .nav-item {
+            display: flex; align-items: center; padding: 12px 20px; color: #94A3B8;
+            font-size: 14px; transition: all 0.2s; border-left: 3px solid transparent; text-decoration: none;
+        }
+        .nav-item:hover { color: #E2E8F0; background: rgba(255,255,255,0.05); }
+        .nav-item.active { color: #FFFFFF; background: rgba(48,135,204,0.15); border-left-color: #3087CC; }
+        .nav-item i { width: 20px; text-align: center; margin-right: 12px; font-size: 15px; }
+
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th {
+            background: #E3F1F9; padding: 12px 16px; text-align: left;
+            font-size: 13px; font-weight: 600; color: #3C444F; border-bottom: 1px solid #BADEF3;
+        }
+        .data-table td {
+            padding: 12px 16px; font-size: 13px; color: #696F7D; border-bottom: 1px solid #F1F5F9;
+        }
+        .data-table tr:hover td { background: #F8FAFC; }
+
+        .risk-tag {
+            display: inline-block; padding: 2px 10px; border-radius: 4px;
+            font-size: 12px; font-weight: 500;
+        }
+        .risk-low { background: #E8FCF4; color: #1BB975; }
+        .risk-mid { background: #E3F1F9; color: #3087CC; }
+        .risk-high { background: #FFF5E5; color: #F29100; }
+        .risk-extreme { background: #FCE8EA; color: #DF2027; }
+
+        .page-btn {
+            min-width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 6px; font-size: 13px; cursor: pointer; transition: all 0.2s; border: 1px solid #E2E8F0;
+            color: #696F7D; background: #FFFFFF;
+        }
+        .page-btn:hover { border-color: #3087CC; color: #3087CC; }
+
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(15,23,42,0.5); backdrop-filter: blur(4px);
+            z-index: 100; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        .modal-box {
+            background: #fff; border-radius: 16px; width: 480px; max-width: 90vw;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.05);
+            transform: scale(0.92) translateY(10px); transition: transform 0.25s ease;
+        }
+        .modal-overlay.active .modal-box { transform: scale(1) translateY(0); }
+        .modal-header {
+            padding: 24px 28px 0; display: flex; align-items: center; gap: 12px;
+        }
+        .modal-header .modal-icon {
+            width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, #3087CC, #006DAD);
+            display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px;
+            box-shadow: 0 4px 12px rgba(48,135,204,0.3);
+        }
+        .modal-header h3 { font-size: 17px; font-weight: 700; color: #3C444F; }
+        .modal-header p { font-size: 13px; color: #9096A2; margin-top: 2px; }
+        .modal-body { padding: 20px 28px; }
+        .modal-student {
+            display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+            background: #F8FAFC; border-radius: 10px; margin-bottom: 16px; border: 1px solid #ECEFF4;
+        }
+        .modal-student .avatar {
+            width: 36px; height: 36px; border-radius: 8px; background: #E3F1F9;
+            display: flex; align-items: center; justify-content: center; color: #3087CC;
+            font-size: 14px; font-weight: 700;
+        }
+        .modal-student .name { font-size: 14px; font-weight: 600; color: #3C444F; }
+        .modal-student .meta { font-size: 12px; color: #9096A2; }
+        .modal-textarea {
+            width: 100%; border: 1.5px solid #E2E8F0; border-radius: 10px; padding: 14px 16px;
+            font-size: 14px; color: #3C444F; resize: none; outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s; font-family: inherit; line-height: 1.6;
+        }
+        .modal-textarea:focus { border-color: #3087CC; box-shadow: 0 0 0 3px rgba(48,135,204,0.1); }
+        .modal-textarea::placeholder { color: #ABB0BA; }
+        .modal-footer {
+            padding: 0 28px 24px; display: flex; justify-content: flex-end; gap: 12px;
+        }
+        .modal-btn {
+            padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 500;
+            cursor: pointer; transition: all 0.2s; border: none;
+        }
+        .modal-btn-cancel { background: #F1F5F9; color: #696F7D; }
+        .modal-btn-cancel:hover { background: #E2E8F0; }
+        .modal-btn-submit { background: linear-gradient(135deg, #3087CC, #006DAD); color: #fff; box-shadow: 0 4px 12px rgba(48,135,204,0.3); }
+        .modal-btn-submit:hover { box-shadow: 0 6px 16px rgba(48,135,204,0.4); transform: translateY(-1px); }
+        .modal-btn-submit:active { transform: translateY(0); }
+        .page-btn.active { background: #3087CC; color: #FFFFFF; border-color: #3087CC; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 侧边栏 -->
+    <aside class="sidebar flex flex-col">
+        <div class="p-5 border-b border-gray-700">
+            <h1 class="text-white text-base font-bold">心理中心（校医院）</h1>
+            <p class="text-gray-400 text-xs mt-1">后台管理系统</p>
+        </div>
+        <nav class="flex-1 py-4">
+            <a href="admin-dashboard.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>数据看板
+            </a>
+            <a href="admin-records.html" class="nav-item active">
+                <i class="fa-solid fa-folder-open"></i>就诊记录
+            </a>
+            <a href="admin-warning.html" class="nav-item">
+                <i class="fa-solid fa-bell"></i>预警管理
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-700">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-bold">管</div>
+                <div>
+                    <div class="text-white text-sm">管理员</div>
+                    <div class="text-gray-400 text-xs">系统管理员</div>
+                </div>
+            </div>
+            <a href="../index.html" class="text-gray-400 text-xs hover:text-white transition flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i>返回导航页
+            </a>
+        </div>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 顶部 -->
+        <div class="bg-white border-b border-gray-200 px-8 py-5 flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-bold" style="color:#3C444F;">就诊记录管理</h2>
+                <p class="text-sm mt-1" style="color:#9096A2;">管理和查询所有就诊记录数据</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button class="px-4 py-2 text-sm rounded-lg border flex items-center gap-2" style="color:#696F7D; border-color:#E2E8F0;">
+                    <i class="fa-solid fa-file-export"></i>导出
+                </button>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <!-- 高级搜索 -->
+            <div class="bg-white rounded-lg shadow-sm p-5 mb-6">
+                <div class="grid grid-cols-6 gap-4 items-end">
+                    <div>
+                        <label class="block text-xs mb-1.5" style="color:#9096A2;">姓名搜索</label>
+                        <input type="text" placeholder="输入姓名" class="w-full px-3 py-2 rounded-lg border text-sm" style="border-color:#E2E8F0; color:#3C444F;">
+                    </div>
+                    <div>
+                        <label class="block text-xs mb-1.5" style="color:#9096A2;">时间范围</label>
+                        <input type="date" class="w-full px-3 py-2 rounded-lg border text-sm" style="border-color:#E2E8F0; color:#3C444F;">
+                    </div>
+                    <div>
+                        <label class="block text-xs mb-1.5" style="color:#9096A2;">人员类别</label>
+                        <select class="w-full px-3 py-2 rounded-lg border text-sm" style="border-color:#E2E8F0; color:#696F7D;">
+                            <option>全部</option>
+                            <option>本科生</option>
+                            <option>研究生</option>
+                            <option>博士生</option>
+                            <option>教职工</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs mb-1.5" style="color:#9096A2;">风险等级</label>
+                        <select class="w-full px-3 py-2 rounded-lg border text-sm" style="border-color:#E2E8F0; color:#696F7D;">
+                            <option>全部</option>
+                            <option>低</option>
+                            <option>中</option>
+                            <option>高</option>
+                            <option>极高</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs mb-1.5" style="color:#9096A2;">是否预警</label>
+                        <select class="w-full px-3 py-2 rounded-lg border text-sm" style="border-color:#E2E8F0; color:#696F7D;">
+                            <option>全部</option>
+                            <option>是</option>
+                            <option>否</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs mb-1.5" style="color:#9096A2;">就诊医生</label>
+                        <select class="w-full px-3 py-2 rounded-lg border text-sm" style="border-color:#E2E8F0; color:#696F7D;">
+                            <option>全部</option>
+                            <option>向慧</option>
+                            <option>袁秀洪</option>
+                            <option>贺莹</option>
+                            <option>王馥香</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="flex gap-3 mt-4">
+                    <button class="px-5 py-2 text-sm rounded-lg text-white" style="background:#3087CC;">
+                        <i class="fa-solid fa-magnifying-glass mr-1"></i>搜索
+                    </button>
+                    <button class="px-5 py-2 text-sm rounded-lg border" style="color:#696F7D; border-color:#E2E8F0;">
+                        <i class="fa-solid fa-rotate-right mr-1"></i>重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- 批量操作 -->
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-4">
+                    <label class="flex items-center gap-2 text-sm" style="color:#696F7D;">
+                        <input type="checkbox" class="rounded"> 全选
+                    </label>
+                </div>
+                <span class="text-sm" style="color:#9096A2;">共 <b style="color:#3087CC;">128</b> 条记录</span>
+            </div>
+
+            <!-- 数据表格 -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden mb-6">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th style="width:32px;"><input type="checkbox"></th>
+                            <th>序号</th>
+                            <th>就诊时间</th>
+                            <th>姓名</th>
+                            <th>人员类别</th>
+                            <th>性别</th>
+                            <th>诊断</th>
+                            <th>就诊医生</th>
+                            <th>风险等级</th>
+                            <th>是否预警</th>
+                            <th>反馈状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>1</td>
+                            <td>2025-05-15</td>
+                            <td style="color:#3C444F; font-weight:600;">张同学</td>
+                            <td>本科生</td>
+                            <td>男</td>
+                            <td>焦虑障碍</td>
+                            <td>向慧</td>
+                            <td><span class="risk-tag risk-extreme">极高</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FCE8EA; color:#DF2027;">是</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>2</td>
+                            <td>2025-05-14</td>
+                            <td style="color:#3C444F; font-weight:600;">李同学</td>
+                            <td>研究生</td>
+                            <td>女</td>
+                            <td>抑郁障碍</td>
+                            <td>袁秀洪</td>
+                            <td><span class="risk-tag risk-high">高</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FCE8EA; color:#DF2027;">是</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>3</td>
+                            <td>2025-05-13</td>
+                            <td style="color:#3C444F; font-weight:600;">王同学</td>
+                            <td>本科生</td>
+                            <td>男</td>
+                            <td>睡眠障碍</td>
+                            <td>贺莹</td>
+                            <td><span class="risk-tag risk-high">高</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FCE8EA; color:#DF2027;">是</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>4</td>
+                            <td>2025-05-12</td>
+                            <td style="color:#3C444F; font-weight:600;">赵同学</td>
+                            <td>博士生</td>
+                            <td>女</td>
+                            <td>强迫障碍</td>
+                            <td>王馥香</td>
+                            <td><span class="risk-tag risk-mid">中</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FCE8EA; color:#DF2027;">是</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>5</td>
+                            <td>2025-05-11</td>
+                            <td style="color:#3C444F; font-weight:600;">陈同学</td>
+                            <td>本科生</td>
+                            <td>男</td>
+                            <td>适应障碍</td>
+                            <td>向慧</td>
+                            <td><span class="risk-tag risk-extreme">极高</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FCE8EA; color:#DF2027;">是</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>6</td>
+                            <td>2025-05-10</td>
+                            <td style="color:#3C444F; font-weight:600;">刘同学</td>
+                            <td>研究生</td>
+                            <td>女</td>
+                            <td>人际关系问题</td>
+                            <td>袁秀洪</td>
+                            <td><span class="risk-tag risk-low">低</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E3F1F9; color:#3087CC;">否</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>7</td>
+                            <td>2025-05-09</td>
+                            <td style="color:#3C444F; font-weight:600;">杨同学</td>
+                            <td>本科生</td>
+                            <td>男</td>
+                            <td>学业压力</td>
+                            <td>贺莹</td>
+                            <td><span class="risk-tag risk-low">低</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E3F1F9; color:#3087CC;">否</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>8</td>
+                            <td>2025-05-08</td>
+                            <td style="color:#3C444F; font-weight:600;">吴同学</td>
+                            <td>本科生</td>
+                            <td>女</td>
+                            <td>情感问题</td>
+                            <td>王馥香</td>
+                            <td><span class="risk-tag risk-mid">中</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E3F1F9; color:#3087CC;">否</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>9</td>
+                            <td>2025-05-07</td>
+                            <td style="color:#3C444F; font-weight:600;">孙同学</td>
+                            <td>研究生</td>
+                            <td>男</td>
+                            <td>焦虑障碍</td>
+                            <td>向慧</td>
+                            <td><span class="risk-tag risk-high">高</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FCE8EA; color:#DF2027;">是</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>10</td>
+                            <td>2025-05-06</td>
+                            <td style="color:#3C444F; font-weight:600;">周同学</td>
+                            <td>本科生</td>
+                            <td>女</td>
+                            <td>进食障碍</td>
+                            <td>袁秀洪</td>
+                            <td><span class="risk-tag risk-mid">中</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FCE8EA; color:#DF2027;">是</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>11</td>
+                            <td>2025-05-05</td>
+                            <td style="color:#3C444F; font-weight:600;">黄同学</td>
+                            <td>博士生</td>
+                            <td>男</td>
+                            <td>抑郁障碍</td>
+                            <td>贺莹</td>
+                            <td><span class="risk-tag risk-high">高</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FCE8EA; color:#DF2027;">是</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="checkbox"></td>
+                            <td>12</td>
+                            <td>2025-05-04</td>
+                            <td style="color:#3C444F; font-weight:600;">林同学</td>
+                            <td>本科生</td>
+                            <td>女</td>
+                            <td>躯体化障碍</td>
+                            <td>王馥香</td>
+                            <td><span class="risk-tag risk-low">低</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E3F1F9; color:#3087CC;">否</span></td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看</a>
+                                <a href="#" class="text-xs mr-2" style="color:#F29100;" onclick="openFeedback(this);return false;">反馈</a>
+                                <a href="#" class="text-xs" style="color:#DF2027;">删除</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 分页 -->
+            <div class="flex items-center justify-between">
+                <div class="text-sm" style="color:#9096A2;">
+                    共 <b>128</b> 条，每页 <b>12</b> 条，共 <b>11</b> 页
+                </div>
+                <div class="flex items-center gap-2">
+                    <button class="page-btn"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">5</button>
+                    <span class="text-sm" style="color:#9096A2;">...</span>
+                    <button class="page-btn">11</button>
+                    <button class="page-btn"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 反馈弹窗 -->
+    <div id="feedbackModal" class="modal-overlay" onclick="if(event.target===this)closeFeedback()">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div class="modal-icon"><i class="fa-solid fa-comment-medical"></i></div>
+                <div>
+                    <h3>快捷反馈</h3>
+                    <p>针对该条就诊记录提交处理意见</p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-student">
+                    <div class="avatar" id="modalAvatar">张</div>
+                    <div>
+                        <div class="name" id="modalName">张同学</div>
+                        <div class="meta" id="modalMeta">抑郁发作 · 高风险</div>
+                    </div>
+                </div>
+                <textarea id="modalTextarea" class="modal-textarea" rows="5" placeholder="请输入反馈意见，如处理建议、注意事项、跟进安排等..." oninput="updateModalCount()"></textarea>
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-top:8px;">
+                    <span id="modalCount" style="font-size:12px; color:#9096A2;">0/500</span>
+                    <span style="font-size:12px; color:#BADEF3;"><i class="fa-solid fa-circle-info mr-1"></i>反馈将同步至校医院端</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-cancel" onclick="closeFeedback()">取消</button>
+                <button class="modal-btn modal-btn-submit" onclick="submitModalFeedback()">
+                    <i class="fa-solid fa-paper-plane mr-1"></i>提交反馈
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function openFeedback(el) {
+        var row = el.closest('tr');
+        var cells = row.querySelectorAll('td');
+        var name = cells[0].textContent.trim();
+        var diagnosis = cells[3].textContent.trim();
+        var risk = cells[5].textContent.trim();
+        document.getElementById('modalAvatar').textContent = name.charAt(0);
+        document.getElementById('modalName').textContent = name;
+        document.getElementById('modalMeta').textContent = diagnosis + ' · ' + risk + '风险';
+        document.getElementById('modalTextarea').value = '';
+        document.getElementById('modalCount').textContent = '0/500';
+        document.getElementById('feedbackModal').classList.add('active');
+    }
+    function closeFeedback() {
+        document.getElementById('feedbackModal').classList.remove('active');
+    }
+    function updateModalCount() {
+        var ta = document.getElementById('modalTextarea');
+        var len = ta.value.length;
+        if (len > 500) { ta.value = ta.value.substring(0, 500); len = 500; }
+        document.getElementById('modalCount').textContent = len + '/500';
+    }
+    function submitModalFeedback() {
+        var content = document.getElementById('modalTextarea').value.trim();
+        if (!content) { document.getElementById('modalTextarea').focus(); return; }
+        closeFeedback();
+        var toast = document.createElement('div');
+        toast.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%);background:#1BB975;color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:500;z-index:200;box-shadow:0 4px 20px rgba(27,185,117,0.3);display:flex;align-items:center;gap:8px;animation:fadeIn .3s ease';
+        toast.innerHTML = '<i class="fa-solid fa-circle-check"></i> 反馈提交成功';
+        document.body.appendChild(toast);
+        setTimeout(function(){ toast.style.opacity='0'; toast.style.transition='opacity .3s'; setTimeout(function(){ toast.remove(); }, 300); }, 2000);
+    }
+    </script>
+    <style>@keyframes fadeIn{from{opacity:0;transform:translateX(-50%) translateY(-10px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}</style>
+</body>
+</html>

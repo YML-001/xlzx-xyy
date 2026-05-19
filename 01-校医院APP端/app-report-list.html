@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>填报记录 - 心理中心</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3087CC',
+            'primary-light': '#E3F1F9',
+            'primary-dark': '#006DAD',
+            success: '#1BB975',
+            'success-bg': '#E8FCF4',
+            'success-border': '#A7F3D0',
+            warning: '#F29100',
+            'warning-bg': '#FFF5E5',
+            'warning-border': '#FFE0B3',
+            error: '#DF2027',
+            'error-bg': '#FCE8EA',
+            'error-border': '#F6BCBE',
+            'text-primary': '#3C444F',
+            'text-secondary': '#696F7D',
+            'text-muted': '#9096A2',
+            placeholder: '#ABB0BA',
+            border: '#C8CAD1',
+            'page-bg': '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ["'OPPOSans'", '-apple-system', "'PingFang SC'", "'Microsoft YaHei'", 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(0,0,0,0.06)',
+            top: '0 -1px 4px rgba(0,0,0,0.06)',
+          },
+          borderRadius: { card: '8px' }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { background: #E3F1F9; }
+    body { font-family: 'OPPOSans', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #FAFAFA; color: #3C444F; }
+    .phone-shell {
+      width: 375px; min-height: 100vh; margin: 0 auto; position: relative;
+      background: #FAFAFA; box-shadow: 0 0 40px rgba(0,0,0,0.12);
+    }
+    @media (min-width: 500px) {
+      html { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+      .phone-shell { min-height: 812px; border-radius: 32px; overflow: hidden; margin: 20px auto; border: 8px solid #1a1a1a; }
+    }
+    @media (max-width: 499px) { .phone-shell { width: 100%; } }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    .filter-active { background: #3087CC; color: white; }
+  </style>
+</head>
+<body>
+<div class="phone-shell">
+  <!-- 顶部 -->
+  <div class="sticky top-0 z-10 bg-white border-b border-gray-100">
+    <div class="flex items-center justify-between h-11 px-4 pt-10 pb-3">
+      <h1 class="text-base font-semibold">填报记录</h1>
+      <button class="text-text-secondary">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- 筛选标签 -->
+  <div class="px-4 py-3 flex gap-2 flex-wrap">
+    <button class="px-3 py-1.5 rounded-full text-xs filter-active">全部</button>
+    <button class="px-3 py-1.5 rounded-full text-xs bg-white border border-border text-text-secondary">今日</button>
+    <button class="px-3 py-1.5 rounded-full text-xs bg-white border border-border text-text-secondary">本周</button>
+    <button class="px-3 py-1.5 rounded-full text-xs bg-white border border-border text-text-secondary">本月</button>
+    <button class="px-3 py-1.5 rounded-full text-xs bg-white border border-border text-text-secondary">
+      <i class="fa-solid fa-filter mr-1"></i>预警
+    </button>
+  </div>
+
+  <!-- 记录列表 -->
+  <div class="px-4 pb-24 space-y-3">
+    <!-- 记录1 -->
+    <a href="app-report-detail.html" class="block bg-white rounded-card shadow-card p-4">
+      <div class="flex justify-between items-start">
+        <div class="flex-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-text-muted">#001</span>
+            <span class="font-medium text-sm">张同学</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded bg-error-bg text-error border border-error-border">极高</span>
+          </div>
+          <p class="text-xs text-text-muted mt-1.5">抑郁发作 · 向慧</p>
+        </div>
+        <div class="text-right flex flex-col items-end gap-1">
+          <span class="text-[10px] text-text-muted">2026-05-18 10:30</span>
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 记录2 -->
+    <a href="app-report-detail.html" class="block bg-white rounded-card shadow-card p-4">
+      <div class="flex justify-between items-start">
+        <div class="flex-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-text-muted">#002</span>
+            <span class="font-medium text-sm">李同学</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded bg-warning-bg text-warning border border-warning-border">高</span>
+          </div>
+          <p class="text-xs text-text-muted mt-1.5">焦虑抑郁状态 · 向慧</p>
+        </div>
+        <div class="text-right flex flex-col items-end gap-1">
+          <span class="text-[10px] text-text-muted">2026-05-18 09:15</span>
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 记录3 -->
+    <a href="app-report-detail.html" class="block bg-white rounded-card shadow-card p-4">
+      <div class="flex justify-between items-start">
+        <div class="flex-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-text-muted">#003</span>
+            <span class="font-medium text-sm">王同学</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded bg-primary-light text-primary border border-blue-200">中</span>
+          </div>
+          <p class="text-xs text-text-muted mt-1.5">睡眠障碍 · 贺莹</p>
+        </div>
+        <div class="text-right flex flex-col items-end gap-1">
+          <span class="text-[10px] text-text-muted">2026-05-17 16:40</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 记录4 -->
+    <a href="app-report-detail.html" class="block bg-white rounded-card shadow-card p-4">
+      <div class="flex justify-between items-start">
+        <div class="flex-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-text-muted">#004</span>
+            <span class="font-medium text-sm">赵同学</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded bg-success-bg text-success border border-success-border">低</span>
+          </div>
+          <p class="text-xs text-text-muted mt-1.5">焦虑状态 · 袁秀洪</p>
+        </div>
+        <div class="text-right flex flex-col items-end gap-1">
+          <span class="text-[10px] text-text-muted">2026-05-17 14:20</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- 记录5 -->
+    <a href="app-report-detail.html" class="block bg-white rounded-card shadow-card p-4">
+      <div class="flex justify-between items-start">
+        <div class="flex-1">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-text-muted">#005</span>
+            <span class="font-medium text-sm">陈同学</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded bg-warning-bg text-warning border border-warning-border">高</span>
+          </div>
+          <p class="text-xs text-text-muted mt-1.5">双相情感障碍 · 王馥香</p>
+        </div>
+        <div class="text-right flex flex-col items-end gap-1">
+          <span class="text-[10px] text-text-muted">2026-05-16 11:00</span>
+          <span class="w-2 h-2 rounded-full bg-primary"></span>
+        </div>
+      </div>
+    </a>
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-primary-light shadow-top safe-bottom" style="max-width:375px;margin:0 auto;">
+    <div class="flex justify-around items-center h-[60px]">
+      <a href="app-home.html" class="flex flex-col items-center gap-1 text-text-muted">
+        <i class="fa-solid fa-house text-lg"></i>
+        <span class="text-[11px]">首页</span>
+      </a>
+      <a href="app-report-form.html" class="flex flex-col items-center gap-1 text-primary">
+        <i class="fa-solid fa-file-medical text-lg"></i>
+        <span class="text-[11px] font-medium">填报</span>
+      </a>
+      <a href="app-warning-list.html" class="flex flex-col items-center gap-1 text-text-muted">
+        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+        <span class="text-[11px]">预警</span>
+      </a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

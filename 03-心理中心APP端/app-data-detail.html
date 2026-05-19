@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心理中心 - 数据详情</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3087CC',
+            'primary-light': '#E3F1F9',
+            'primary-dark': '#006DAD',
+            success: '#1BB975',
+            'success-bg': '#E8FCF4',
+            'success-border': '#A7F3D0',
+            warning: '#F29100',
+            'warning-bg': '#FFF5E5',
+            'warning-border': '#FFE0B3',
+            error: '#DF2027',
+            'error-bg': '#FCE8EA',
+            'error-border': '#F6BCBE',
+            'text-primary': '#3C444F',
+            'text-secondary': '#696F7D',
+            'text-muted': '#9096A2',
+            placeholder: '#ABB0BA',
+            border: '#C8CAD1',
+            'page-bg': '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ["'OPPOSans'", '-apple-system', "'PingFang SC'", "'Microsoft YaHei'", 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(0,0,0,0.06)',
+            top: '0 -1px 4px rgba(0,0,0,0.06)',
+          },
+          borderRadius: { card: '8px' }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { background: #E3F1F9; }
+    body { font-family: 'OPPOSans', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #FAFAFA; color: #3C444F; }
+    .phone-shell {
+      width: 375px; min-height: 100vh; margin: 0 auto; position: relative;
+      background: #FAFAFA; box-shadow: 0 0 40px rgba(0,0,0,0.12);
+    }
+    @media (min-width: 500px) {
+      html { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+      .phone-shell { min-height: 812px; border-radius: 32px; overflow: hidden; margin: 20px auto; border: 8px solid #1a1a1a; }
+    }
+    @media (max-width: 499px) { .phone-shell { width: 100%; } }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    .info-row { display: flex; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+    .info-label { width: 80px; flex-shrink: 0; font-size: 12px; color: #9096A2; }
+    .info-value { flex: 1; font-size: 13px; color: #3C444F; }
+  </style>
+</head>
+<body>
+<div class="phone-shell pb-[80px]">
+  <!-- 顶部导航 -->
+  <div class="bg-white px-4 pt-12 pb-4 border-b border-primary-light flex items-center">
+    <a href="app-pending-list.html" class="mr-3 text-text-secondary">
+      <i class="fa-solid fa-chevron-left"></i>
+    </a>
+    <h1 class="text-lg font-medium flex-1 text-center pr-6">数据详情</h1>
+  </div>
+
+  <div class="px-4 py-4 overflow-y-auto">
+    <!-- 患者信息头 -->
+    <div class="bg-white rounded-card p-4 shadow-card mb-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 bg-primary-light rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-user text-primary text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-medium">张同学</span>
+              <span class="text-xs text-text-muted">男</span>
+              <span class="text-xs text-text-muted">20岁</span>
+            </div>
+            <p class="text-xs text-text-muted mt-0.5">计算机科学与技术 · 大三</p>
+          </div>
+        </div>
+        <span class="px-2 py-1 rounded text-xs bg-warning-bg text-warning border border-warning-border font-medium">高</span>
+      </div>
+    </div>
+
+    <!-- 基本信息 -->
+    <div class="bg-white rounded-card p-4 shadow-card mb-4">
+      <h3 class="text-sm font-medium mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-info-circle text-primary text-xs"></i>基本信息
+      </h3>
+      <div class="info-row">
+        <span class="info-label">就诊时间</span>
+        <span class="info-value">2024-03-15 09:30</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">人员类别</span>
+        <span class="info-value">本科生</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">就诊方式</span>
+        <span class="info-value">门诊</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">学院</span>
+        <span class="info-value">计算机学院</span>
+      </div>
+      <div class="info-row" style="border-bottom:none;">
+        <span class="info-label">专业年级</span>
+        <span class="info-value">计算机科学与技术 2021级</span>
+      </div>
+    </div>
+
+    <!-- 诊疗信息 -->
+    <div class="bg-white rounded-card p-4 shadow-card mb-4">
+      <h3 class="text-sm font-medium mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-stethoscope text-primary text-xs"></i>诊疗信息
+      </h3>
+      <div class="info-row">
+        <span class="info-label">首诊/复诊</span>
+        <span class="info-value">复诊（第3次）</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">诊断</span>
+        <span class="info-value">抑郁发作（中度）</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">就诊医生</span>
+        <span class="info-value">王医生</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">主要症状</span>
+        <span class="info-value">情绪低落、兴趣减退、睡眠障碍、注意力不集中</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">病情变化</span>
+        <span class="info-value">好转</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">共患病</span>
+        <span class="info-value">无</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">治疗</span>
+        <span class="info-value">药物治疗（舍曲林50mg/日）+ 心理咨询</span>
+      </div>
+      <div class="info-row" style="border-bottom:none;">
+        <span class="info-label">TESS</span>
+        <span class="info-value">失眠</span>
+      </div>
+    </div>
+
+    <!-- 风险评估 -->
+    <div class="bg-white rounded-card p-4 shadow-card mb-4">
+      <h3 class="text-sm font-medium mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-shield-halved text-primary text-xs"></i>风险评估
+      </h3>
+      <div class="info-row">
+        <span class="info-label">风险评估</span>
+        <span class="info-value">自伤</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">风险等级</span>
+        <span class="info-value"><span class="px-2 py-0.5 rounded text-[11px] bg-warning-bg text-warning border border-warning-border">高</span></span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">资源</span>
+        <span class="info-value">少</span>
+      </div>
+      <div class="info-row" style="border-bottom:none;">
+        <span class="info-label">是否预警</span>
+        <span class="info-value"><span class="text-warning font-medium">是</span></span>
+      </div>
+    </div>
+
+    <!-- 联系信息 -->
+    <div class="bg-white rounded-card p-4 shadow-card mb-4">
+      <h3 class="text-sm font-medium mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-address-book text-primary text-xs"></i>联系信息
+      </h3>
+      <div class="info-row">
+        <span class="info-label">联系方式</span>
+        <span class="info-value">138****5678</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">家长姓名</span>
+        <span class="info-value">张先生</span>
+      </div>
+      <div class="info-row" style="border-bottom:none;">
+        <span class="info-label">家长电话</span>
+        <span class="info-value">139****1234</span>
+      </div>
+    </div>
+
+    <!-- 反馈输入区域 -->
+    <div class="bg-white rounded-card p-4 shadow-card mb-4">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-sm font-medium flex items-center gap-2">
+          <i class="fa-solid fa-pen-to-square text-primary text-xs"></i>填写反馈
+        </h3>
+      </div>
+      <p class="text-xs text-text-muted mb-3">请输入对本条就诊记录的处理意见</p>
+      <textarea
+        id="feedbackInput"
+        class="w-full h-32 p-3 border border-border rounded-card text-sm resize-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+        placeholder="请输入反馈内容，如处理建议、关注要点等..."
+        maxlength="500"
+        oninput="document.getElementById('charCount').textContent = this.value.length + '/500'"
+      ></textarea>
+      <div class="flex justify-end mt-1">
+        <span id="charCount" class="text-xs text-text-muted">0/500</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部固定提交按钮 -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-primary-light p-4 safe-bottom" style="max-width:375px;margin:0 auto;">
+    <button id="submitBtn" type="button" class="w-full h-11 bg-primary text-white rounded-card text-sm font-medium active:bg-primary-dark transition-colors">
+      提交反馈
+    </button>
+  </div>
+</div>
+<script>
+document.getElementById('submitBtn').addEventListener('click', function () {
+  const text = document.getElementById('feedbackInput').value.trim();
+  if (!text) { alert('请输入反馈内容'); return; }
+  alert('反馈提交成功！校医院将收到您的处理意见。');
+  window.location.href = 'app-pending-list.html';
+});
+</script>
+</body>
+</html>

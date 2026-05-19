@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心理中心 - 首页</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3087CC',
+            'primary-light': '#E3F1F9',
+            'primary-dark': '#006DAD',
+            success: '#1BB975',
+            'success-bg': '#E8FCF4',
+            'success-border': '#A7F3D0',
+            warning: '#F29100',
+            'warning-bg': '#FFF5E5',
+            'warning-border': '#FFE0B3',
+            error: '#DF2027',
+            'error-bg': '#FCE8EA',
+            'error-border': '#F6BCBE',
+            'text-primary': '#3C444F',
+            'text-secondary': '#696F7D',
+            'text-muted': '#9096A2',
+            placeholder: '#ABB0BA',
+            border: '#C8CAD1',
+            'page-bg': '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ["'OPPOSans'", '-apple-system', "'PingFang SC'", "'Microsoft YaHei'", 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(0,0,0,0.06)',
+            top: '0 -1px 4px rgba(0,0,0,0.06)',
+          },
+          borderRadius: { card: '8px' }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { background: #E3F1F9; }
+    body { font-family: 'OPPOSans', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #FAFAFA; color: #3C444F; }
+    .phone-shell {
+      width: 375px; min-height: 100vh; margin: 0 auto; position: relative;
+      background: #FAFAFA; box-shadow: 0 0 40px rgba(0,0,0,0.12);
+    }
+    @media (min-width: 500px) {
+      html { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+      .phone-shell { min-height: 812px; border-radius: 32px; overflow: hidden; margin: 20px auto; border: 8px solid #1a1a1a; }
+    }
+    @media (max-width: 499px) { .phone-shell { width: 100%; } }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  </style>
+</head>
+<body>
+<div class="phone-shell pb-[80px]">
+  <!-- 顶部问候 -->
+  <div class="bg-primary px-5 pt-12 pb-6 text-white">
+    <div class="flex items-center justify-between">
+      <div>
+        <p class="text-sm opacity-80">下午好</p>
+        <p class="text-xl font-medium mt-1">你好，李老师</p>
+      </div>
+      <a href="#" class="relative">
+        <i class="fa-solid fa-bell text-xl"></i>
+        <span class="absolute -top-1 -right-2 bg-error text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">3</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="px-4 -mt-4 relative z-10">
+    <!-- 待办概览 -->
+    <div class="grid grid-cols-2 gap-3 mb-5">
+      <a href="app-pending-list.html" class="bg-white rounded-card p-4 shadow-card block">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-8 bg-primary-light rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-clipboard-list text-primary text-sm"></i>
+          </div>
+          <span class="text-xs text-text-secondary">待处理数据</span>
+        </div>
+        <p class="text-2xl font-bold text-primary">12<span class="text-sm font-normal ml-1">条</span></p>
+      </a>
+      <a href="app-warning-manage.html" class="bg-white rounded-card p-4 shadow-card block">
+        <div class="flex items-center gap-2 mb-2">
+          <div class="w-8 h-8 bg-warning-bg rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-triangle-exclamation text-warning text-sm"></i>
+          </div>
+          <span class="text-xs text-text-secondary">预警学生</span>
+        </div>
+        <p class="text-2xl font-bold text-warning">5<span class="text-sm font-normal ml-1">人</span></p>
+      </a>
+    </div>
+
+    <!-- 快捷操作 -->
+    <div class="bg-white rounded-card p-4 shadow-card mb-5">
+      <h3 class="text-sm font-medium mb-3">快捷操作</h3>
+      <div class="grid grid-cols-3 gap-3">
+        <a href="app-pending-list.html" class="flex flex-col items-center gap-2">
+          <div class="w-10 h-10 bg-primary-light rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-clipboard-check text-primary"></i>
+          </div>
+          <span class="text-xs text-text-secondary">待处理</span>
+        </a>
+        <a href="app-feedback-history.html" class="flex flex-col items-center gap-2">
+          <div class="w-10 h-10 bg-success-bg rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-comments text-success"></i>
+          </div>
+          <span class="text-xs text-text-secondary">已反馈</span>
+        </a>
+        <a href="app-statistics.html" class="flex flex-col items-center gap-2">
+          <div class="w-10 h-10 bg-warning-bg rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-chart-bar text-warning"></i>
+          </div>
+          <span class="text-xs text-text-secondary">数据统计</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 预警概览 -->
+    <div class="bg-white rounded-card p-4 shadow-card mb-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-medium">预警概览</h3>
+        <a href="app-warning-manage.html" class="text-xs text-primary">查看全部 <i class="fa-solid fa-angle-right"></i></a>
+      </div>
+      <div class="flex items-center gap-2">
+        <div class="flex-1 bg-error-bg rounded-full h-7 flex items-center px-3 justify-between">
+          <span class="text-[11px] text-error font-medium">极高</span>
+          <span class="text-[11px] text-error font-bold">2</span>
+        </div>
+        <div class="flex-1 bg-warning-bg rounded-full h-7 flex items-center px-3 justify-between">
+          <span class="text-[11px] text-warning font-medium">高</span>
+          <span class="text-[11px] text-warning font-bold">5</span>
+        </div>
+        <div class="flex-1 bg-primary-light rounded-full h-7 flex items-center px-3 justify-between">
+          <span class="text-[11px] text-primary font-medium">中</span>
+          <span class="text-[11px] text-primary font-bold">8</span>
+        </div>
+        <div class="flex-1 bg-success-bg rounded-full h-7 flex items-center px-3 justify-between">
+          <span class="text-[11px] text-success font-medium">低</span>
+          <span class="text-[11px] text-success font-bold">12</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 最近提交 -->
+    <div class="mb-4">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-medium">最近提交</h3>
+        <a href="app-pending-list.html" class="text-xs text-primary">更多 <i class="fa-solid fa-angle-right"></i></a>
+      </div>
+
+      <div class="space-y-3">
+        <a href="app-data-detail.html" class="bg-white rounded-card p-4 shadow-card block">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-sm">张同学</span>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-warning-bg text-warning border border-warning-border">高风险</span>
+            </div>
+            <span class="text-[11px] text-text-muted">10分钟前</span>
+          </div>
+          <p class="text-xs text-text-secondary">诊断：抑郁发作 | 就诊医生：王医生</p>
+        </a>
+
+        <a href="app-data-detail.html" class="bg-white rounded-card p-4 shadow-card block">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-sm">李同学</span>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-primary-light text-primary border border-primary">中风险</span>
+            </div>
+            <span class="text-[11px] text-text-muted">30分钟前</span>
+          </div>
+          <p class="text-xs text-text-secondary">诊断：焦虑状态 | 就诊医生：张医生</p>
+        </a>
+
+        <a href="app-data-detail.html" class="bg-white rounded-card p-4 shadow-card block">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-sm">王同学</span>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-error-bg text-error border border-error-border">极高风险</span>
+            </div>
+            <span class="text-[11px] text-text-muted">1小时前</span>
+          </div>
+          <p class="text-xs text-text-secondary">诊断：双相情感障碍 | 就诊医生：刘医生</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部Tab Bar -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-primary-light shadow-top safe-bottom" style="max-width:375px;margin:0 auto;">
+    <div class="flex justify-around items-center h-[60px]">
+      <a href="app-home-admin.html" class="flex flex-col items-center gap-1 text-primary font-medium">
+        <i class="fa-solid fa-gauge-high text-lg"></i>
+        <span class="text-[11px]">首页</span>
+      </a>
+      <a href="app-pending-list.html" class="flex flex-col items-center gap-1 text-text-muted">
+        <i class="fa-solid fa-clipboard-check text-lg"></i>
+        <span class="text-[11px]">待处理</span>
+      </a>
+      <a href="app-warning-manage.html" class="flex flex-col items-center gap-1 text-text-muted">
+        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+        <span class="text-[11px]">预警</span>
+      </a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记录详情 - 心理中心（校医院）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: OPPOSans, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #FAFAFA; color: #3C444F; }
+        .sidebar { width: 240px; min-height: 100vh; background: #1E293B; position: fixed; left: 0; top: 0; bottom: 0; z-index: 40; display: flex; flex-direction: column; }
+        .main-content { margin-left: 240px; min-height: 100vh; background: #FAFAFA; }
+        .nav-item { display: flex; align-items: center; padding: 12px 20px; color: #94A3B8; font-size: 14px; transition: all 0.2s; border-left: 3px solid transparent; text-decoration: none; }
+        .nav-item:hover { color: #E2E8F0; background: rgba(255,255,255,0.05); }
+        .nav-item.active { color: #FFFFFF; background: rgba(48,135,204,0.15); border-left-color: #3087CC; }
+        .nav-item i { width: 20px; text-align: center; margin-right: 12px; font-size: 15px; }
+        .info-card { background: #fff; border-radius: 8px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px; }
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+        .info-item label { display: block; font-size: 12px; color: #9096A2; margin-bottom: 4px; }
+        .info-item span { font-size: 14px; color: #3C444F; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; }
+        .badge-orange { background: #FFF5E5; color: #F29100; }
+        .feedback-box { background: #E3F1F9; border: 1px solid #BADEF3; border-radius: 8px; padding: 20px; }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="px-5 py-6 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-[#3087CC] flex items-center justify-center">
+                    <i class="fa-solid fa-hospital text-white text-sm"></i>
+                </div>
+                <div>
+                    <div class="text-white font-semibold text-[15px]">心理中心（校医院）</div>
+                    <div class="text-[#64748B] text-xs mt-0.5">校医院端</div>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 py-4">
+            <a href="hospital-dashboard.html" class="nav-item"><i class="fa-solid fa-chart-line"></i>数据看板</a>
+            <a href="hospital-report-list.html" class="nav-item active"><i class="fa-solid fa-table-list"></i>填报记录</a>
+            <a href="hospital-warning-list.html" class="nav-item"><i class="fa-solid fa-triangle-exclamation"></i>预警学生</a>
+        </nav>
+        <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-8 h-8 rounded-full bg-[#3087CC] flex items-center justify-center text-white text-xs font-bold">向</div>
+                <div class="text-white text-sm">向慧 · 精神科</div>
+            </div>
+            <a href="../index.html" class="flex items-center gap-2 text-[#64748B] text-xs hover:text-[#94A3B8]"><i class="fa-solid fa-arrow-left"></i>返回导航页</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="bg-white px-8 py-5 border-b border-gray-100 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="hospital-report-list.html" class="text-[#696F7D] hover:text-[#3087CC]"><i class="fa-solid fa-arrow-left"></i></a>
+                <div>
+                    <div class="text-xs text-[#9096A2] mb-1">填报记录 &gt; 记录详情</div>
+                    <h1 class="text-lg font-semibold">记录详情</h1>
+                </div>
+            </div>
+            <a href="hospital-report-list.html" class="px-4 py-2 border border-[#C8CAD1] rounded-lg text-sm text-[#696F7D] hover:border-[#3087CC] hover:text-[#3087CC]">返回列表</a>
+        </header>
+
+        <div class="p-8">
+            <!-- 患者头部 -->
+            <div class="info-card flex items-center justify-between mb-6">
+                <div class="flex items-center gap-5">
+                    <div class="w-16 h-16 rounded-full bg-[#E3F1F9] flex items-center justify-center text-[#3087CC] text-2xl font-bold">张</div>
+                    <div>
+                        <h2 class="text-xl font-bold">张同学</h2>
+                        <p class="text-sm text-[#696F7D] mt-1">男 · 20岁 · 计算机学院 / 软件工程 / 2023级</p>
+                    </div>
+                </div>
+                <span class="badge badge-orange">高风险</span>
+            </div>
+
+            <!-- 基本信息 -->
+            <div class="info-card">
+                <h3 class="text-[15px] font-semibold mb-4 flex items-center gap-2"><i class="fa-solid fa-user text-[#3087CC]"></i>基本信息</h3>
+                <div class="info-grid">
+                    <div class="info-item"><label>就诊时间</label><span>2025-05-15 09:30</span></div>
+                    <div class="info-item"><label>人员类别</label><span>学生</span></div>
+                    <div class="info-item"><label>就诊方式</label><span>独自</span></div>
+                    <div class="info-item"><label>籍贯</label><span>湖南省长沙市</span></div>
+                    <div class="info-item"><label>住址</label><span>中南大学麓南校区5栋302</span></div>
+                    <div class="info-item"><label>身份证号</label><span>430***********1234</span></div>
+                </div>
+            </div>
+
+            <!-- 诊疗信息 -->
+            <div class="info-card">
+                <h3 class="text-[15px] font-semibold mb-4 flex items-center gap-2"><i class="fa-solid fa-stethoscope text-[#3087CC]"></i>诊疗信息</h3>
+                <div class="info-grid">
+                    <div class="info-item"><label>首诊/复诊</label><span>复诊</span></div>
+                    <div class="info-item"><label>诊断</label><span>抑郁发作</span></div>
+                    <div class="info-item"><label>就诊医生</label><span>向慧</span></div>
+                    <div class="info-item"><label>病情变化</label><span>进展中</span></div>
+                    <div class="info-item col-span-2"><label>主要症状</label><span>情绪抑郁、失眠、食欲减退</span></div>
+                    <div class="info-item"><label>共患病</label><span>无</span></div>
+                    <div class="info-item"><label>治疗</label><span>舍曲林 50mg qd，心理咨询</span></div>
+                    <div class="info-item"><label>TESS（药物不良反应）</label><span>恶心</span></div>
+                </div>
+            </div>
+
+            <!-- 风险评估 -->
+            <div class="info-card">
+                <h3 class="text-[15px] font-semibold mb-4 flex items-center gap-2"><i class="fa-solid fa-shield-halved text-[#3087CC]"></i>风险评估</h3>
+                <div class="info-grid">
+                    <div class="info-item"><label>风险评估</label><span>自伤</span></div>
+                    <div class="info-item"><label>风险等级</label><span class="badge badge-orange">高</span></div>
+                    <div class="info-item"><label>资源</label><span>一般</span></div>
+                    <div class="info-item"><label>是否预警</label><span class="text-[#DF2027] font-medium">是</span></div>
+                </div>
+            </div>
+
+            <!-- 联系信息 -->
+            <div class="info-card">
+                <h3 class="text-[15px] font-semibold mb-4 flex items-center gap-2"><i class="fa-solid fa-phone text-[#3087CC]"></i>联系信息</h3>
+                <div class="info-grid">
+                    <div class="info-item"><label>联系方式</label><span>138****5678</span></div>
+                    <div class="info-item"><label>家长姓名</label><span>张父</span></div>
+                    <div class="info-item"><label>家长电话</label><span>139****9012</span></div>
+                    <div class="info-item col-span-2"><label>备注</label><span>近期学业压力较大，需重点关注</span></div>
+                </div>
+            </div>
+
+            <!-- 心理中心反馈 -->
+            <div class="info-card">
+                <h3 class="text-[15px] font-semibold mb-4 flex items-center gap-2"><i class="fa-solid fa-comment-medical text-[#3087CC]"></i>心理中心反馈</h3>
+                <div class="feedback-box">
+                    <p class="text-[14px] leading-relaxed text-[#3C444F]">该学生目前情绪状态需持续关注，建议每周复诊一次，加强与辅导员联动。已安排心理咨询，请校医院继续跟踪用药情况。</p>
+                    <div class="flex items-center gap-4 mt-4 pt-4 border-t border-[#BADEF3] text-sm text-[#696F7D]">
+                        <span><i class="fa-solid fa-user mr-1"></i>反馈人：李老师</span>
+                        <span><i class="fa-solid fa-clock mr-1"></i>2025-05-15 14:30</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

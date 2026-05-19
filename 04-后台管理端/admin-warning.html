@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预警管理 - 后台管理系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @font-face { font-family: 'OPPOSans'; src: local('OPPOSans'); }
+        * { font-family: 'OPPOSans', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+
+        .sidebar {
+            width: 240px; min-height: 100vh; background: #1E293B;
+            position: fixed; left: 0; top: 0; bottom: 0; z-index: 40;
+        }
+        .main-content { margin-left: 240px; min-height: 100vh; background: #FAFAFA; }
+        .nav-item {
+            display: flex; align-items: center; padding: 12px 20px; color: #94A3B8;
+            font-size: 14px; transition: all 0.2s; border-left: 3px solid transparent; text-decoration: none;
+        }
+        .nav-item:hover { color: #E2E8F0; background: rgba(255,255,255,0.05); }
+        .nav-item.active { color: #FFFFFF; background: rgba(48,135,204,0.15); border-left-color: #3087CC; }
+        .nav-item i { width: 20px; text-align: center; margin-right: 12px; font-size: 15px; }
+
+        .stat-card {
+            background: #FFFFFF; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            padding: 20px; display: flex; align-items: center; gap: 16px;
+            position: relative; overflow: hidden;
+        }
+        .stat-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+        .stat-card.orange::before { background: #F29100; }
+        .stat-card.green::before { background: #1BB975; }
+        .stat-card.blue::before { background: #3087CC; }
+        .stat-card.red::before { background: #DF2027; }
+
+        .stat-icon {
+            width: 48px; height: 48px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+        .stat-icon.orange { background: #FFF5E5; color: #F29100; }
+        .stat-icon.green { background: #E8FCF4; color: #1BB975; }
+        .stat-icon.blue { background: #E3F1F9; color: #3087CC; }
+        .stat-icon.red { background: #FCE8EA; color: #DF2027; }
+
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th {
+            background: #E3F1F9; padding: 12px 16px; text-align: left;
+            font-size: 13px; font-weight: 600; color: #3C444F; border-bottom: 1px solid #BADEF3;
+        }
+        .data-table td {
+            padding: 12px 16px; font-size: 13px; color: #696F7D; border-bottom: 1px solid #F1F5F9;
+        }
+        .data-table tr:hover td { background: #F8FAFC; }
+
+        .risk-tag {
+            display: inline-block; padding: 2px 10px; border-radius: 4px;
+            font-size: 12px; font-weight: 500; color: #FFFFFF;
+        }
+        .risk-low { background: #1BB975; }
+        .risk-mid { background: #3087CC; }
+        .risk-high { background: #F29100; }
+        .risk-extreme { background: #DF2027; }
+
+        .level-select {
+            padding: 4px 8px; border-radius: 4px; border: 1px solid #E2E8F0;
+            font-size: 12px; color: #696F7D; background: #FFFFFF; cursor: pointer;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 侧边栏 -->
+    <aside class="sidebar flex flex-col">
+        <div class="p-5 border-b border-gray-700">
+            <h1 class="text-white text-base font-bold">心理中心（校医院）</h1>
+            <p class="text-gray-400 text-xs mt-1">后台管理系统</p>
+        </div>
+        <nav class="flex-1 py-4">
+            <a href="admin-dashboard.html" class="nav-item">
+                <i class="fa-solid fa-chart-column"></i>数据看板
+            </a>
+            <a href="admin-records.html" class="nav-item">
+                <i class="fa-solid fa-folder-open"></i>就诊记录
+            </a>
+            <a href="admin-warning.html" class="nav-item active">
+                <i class="fa-solid fa-bell"></i>预警管理
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-700">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-bold">管</div>
+                <div>
+                    <div class="text-white text-sm">管理员</div>
+                    <div class="text-gray-400 text-xs">系统管理员</div>
+                </div>
+            </div>
+            <a href="../index.html" class="text-gray-400 text-xs hover:text-white transition flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i>返回导航页
+            </a>
+        </div>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 顶部 -->
+        <div class="bg-white border-b border-gray-200 px-8 py-5">
+            <h2 class="text-xl font-bold" style="color:#3C444F;">预警管理</h2>
+            <p class="text-sm mt-1" style="color:#9096A2;">管理和跟踪所有预警学生信息</p>
+        </div>
+
+        <div class="p-8">
+            <!-- 统计卡片 -->
+            <div class="grid grid-cols-4 gap-5 mb-8">
+                <div class="stat-card red">
+                    <div class="stat-icon red"><i class="fa-solid fa-circle-exclamation"></i></div>
+                    <div>
+                        <div class="text-sm" style="color:#9096A2;">极高风险</div>
+                        <div class="text-2xl font-bold mt-1" style="color:#DF2027;">8</div>
+                    </div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-icon orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div>
+                        <div class="text-sm" style="color:#9096A2;">高风险</div>
+                        <div class="text-2xl font-bold mt-1" style="color:#F29100;">15</div>
+                    </div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-icon blue"><i class="fa-solid fa-info-circle"></i></div>
+                    <div>
+                        <div class="text-sm" style="color:#9096A2;">中风险</div>
+                        <div class="text-2xl font-bold mt-1" style="color:#3087CC;">12</div>
+                    </div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon green"><i class="fa-solid fa-shield-check"></i></div>
+                    <div>
+                        <div class="text-sm" style="color:#9096A2;">低风险</div>
+                        <div class="text-2xl font-bold mt-1" style="color:#1BB975;">10</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 筛选栏 -->
+            <div class="bg-white rounded-lg shadow-sm p-5 mb-6">
+                <div class="flex items-end gap-4">
+                    <div>
+                        <label class="block text-xs mb-1.5" style="color:#9096A2;">风险等级</label>
+                        <select class="px-3 py-2 rounded-lg border text-sm" style="border-color:#E2E8F0; color:#696F7D; min-width:120px;">
+                            <option>全部</option>
+                            <option>极高</option>
+                            <option>高</option>
+                            <option>中</option>
+                            <option>低</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs mb-1.5" style="color:#9096A2;">学院</label>
+                        <select class="px-3 py-2 rounded-lg border text-sm" style="border-color:#E2E8F0; color:#696F7D; min-width:140px;">
+                            <option>全部学院</option>
+                            <option>计算机学院</option>
+                            <option>文学院</option>
+                            <option>商学院</option>
+                            <option>外国语学院</option>
+                            <option>机械工程学院</option>
+                            <option>数学与统计学院</option>
+                            <option>化学化工学院</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs mb-1.5" style="color:#9096A2;">时间范围</label>
+                        <input type="date" class="px-3 py-2 rounded-lg border text-sm" style="border-color:#E2E8F0; color:#3C444F;">
+                    </div>
+                    <div>
+                        <label class="block text-xs mb-1.5" style="color:#9096A2;">搜索姓名</label>
+                        <input type="text" placeholder="输入姓名搜索" class="px-3 py-2 rounded-lg border text-sm" style="border-color:#E2E8F0; color:#3C444F; min-width:160px;">
+                    </div>
+                    <button class="px-5 py-2 text-sm rounded-lg text-white" style="background:#3087CC;">
+                        <i class="fa-solid fa-magnifying-glass mr-1"></i>搜索
+                    </button>
+                </div>
+            </div>
+
+            <!-- 数据表格 -->
+            <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>性别</th>
+                            <th>年龄</th>
+                            <th>学院 / 专业 / 年级</th>
+                            <th>诊断</th>
+                            <th>风险等级</th>
+                            <th>资源</th>
+                            <th>最近就诊时间</th>
+                            <th>反馈状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">张同学</td>
+                            <td>男</td>
+                            <td>21</td>
+                            <td>计算机学院 / 软件工程 / 2022级</td>
+                            <td>焦虑障碍</td>
+                            <td><span class="risk-tag risk-extreme">极高</span></td>
+                            <td>校内心理咨询</td>
+                            <td>2025-05-15</td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看详情</a>
+                                <select class="level-select">
+                                    <option>变更等级</option>
+                                    <option>极高</option>
+                                    <option>高</option>
+                                    <option>中</option>
+                                    <option>低</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">陈同学</td>
+                            <td>男</td>
+                            <td>22</td>
+                            <td>商学院 / 会计学 / 2021级</td>
+                            <td>适应障碍</td>
+                            <td><span class="risk-tag risk-extreme">极高</span></td>
+                            <td>校外转介</td>
+                            <td>2025-05-11</td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看详情</a>
+                                <select class="level-select">
+                                    <option>变更等级</option>
+                                    <option>极高</option>
+                                    <option>高</option>
+                                    <option>中</option>
+                                    <option>低</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">李同学</td>
+                            <td>女</td>
+                            <td>20</td>
+                            <td>文学院 / 汉语言文学 / 2023级</td>
+                            <td>抑郁障碍</td>
+                            <td><span class="risk-tag risk-high">高</span></td>
+                            <td>校内心理咨询</td>
+                            <td>2025-05-14</td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看详情</a>
+                                <select class="level-select">
+                                    <option>变更等级</option>
+                                    <option>极高</option>
+                                    <option>高</option>
+                                    <option>中</option>
+                                    <option>低</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">王同学</td>
+                            <td>男</td>
+                            <td>23</td>
+                            <td>机械工程学院 / 机械设计 / 2021级</td>
+                            <td>睡眠障碍</td>
+                            <td><span class="risk-tag risk-high">高</span></td>
+                            <td>药物治疗</td>
+                            <td>2025-05-13</td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看详情</a>
+                                <select class="level-select">
+                                    <option>变更等级</option>
+                                    <option>极高</option>
+                                    <option>高</option>
+                                    <option>中</option>
+                                    <option>低</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">孙同学</td>
+                            <td>男</td>
+                            <td>24</td>
+                            <td>化学化工学院 / 化学工程 / 2020级</td>
+                            <td>焦虑障碍</td>
+                            <td><span class="risk-tag risk-high">高</span></td>
+                            <td>校内心理咨询</td>
+                            <td>2025-05-07</td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看详情</a>
+                                <select class="level-select">
+                                    <option>变更等级</option>
+                                    <option>极高</option>
+                                    <option>高</option>
+                                    <option>中</option>
+                                    <option>低</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">赵同学</td>
+                            <td>女</td>
+                            <td>22</td>
+                            <td>外国语学院 / 英语 / 2022级</td>
+                            <td>强迫障碍</td>
+                            <td><span class="risk-tag risk-mid">中</span></td>
+                            <td>心理咨询+药物</td>
+                            <td>2025-05-12</td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看详情</a>
+                                <select class="level-select">
+                                    <option>变更等级</option>
+                                    <option>极高</option>
+                                    <option>高</option>
+                                    <option>中</option>
+                                    <option>低</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">周同学</td>
+                            <td>女</td>
+                            <td>19</td>
+                            <td>数学与统计学院 / 数学 / 2024级</td>
+                            <td>进食障碍</td>
+                            <td><span class="risk-tag risk-mid">中</span></td>
+                            <td>校内心理咨询</td>
+                            <td>2025-05-06</td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看详情</a>
+                                <select class="level-select">
+                                    <option>变更等级</option>
+                                    <option>极高</option>
+                                    <option>高</option>
+                                    <option>中</option>
+                                    <option>低</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">吴同学</td>
+                            <td>女</td>
+                            <td>20</td>
+                            <td>文学院 / 新闻学 / 2023级</td>
+                            <td>情感问题</td>
+                            <td><span class="risk-tag risk-mid">中</span></td>
+                            <td>心理咨询</td>
+                            <td>2025-05-08</td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看详情</a>
+                                <select class="level-select">
+                                    <option>变更等级</option>
+                                    <option>极高</option>
+                                    <option>高</option>
+                                    <option>中</option>
+                                    <option>低</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">刘同学</td>
+                            <td>女</td>
+                            <td>21</td>
+                            <td>商学院 / 金融学 / 2022级</td>
+                            <td>人际关系问题</td>
+                            <td><span class="risk-tag risk-low">低</span></td>
+                            <td>心理咨询</td>
+                            <td>2025-05-10</td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看详情</a>
+                                <select class="level-select">
+                                    <option>变更等级</option>
+                                    <option>极高</option>
+                                    <option>高</option>
+                                    <option>中</option>
+                                    <option>低</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">杨同学</td>
+                            <td>男</td>
+                            <td>20</td>
+                            <td>计算机学院 / 网络工程 / 2023级</td>
+                            <td>学业压力</td>
+                            <td><span class="risk-tag risk-low">低</span></td>
+                            <td>心理咨询</td>
+                            <td>2025-05-09</td>
+                            <td><span class="text-xs px-2 py-0.5 rounded" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                            <td>
+                                <a href="admin-record-detail.html" class="text-xs mr-2" style="color:#3087CC;">查看详情</a>
+                                <select class="level-select">
+                                    <option>变更等级</option>
+                                    <option>极高</option>
+                                    <option>高</option>
+                                    <option>中</option>
+                                    <option>低</option>
+                                </select>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

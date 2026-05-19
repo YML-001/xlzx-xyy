@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据看板 - 心理中心（校医院）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: OPPOSans, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #FAFAFA; color: #3C444F; }
+        .sidebar { width: 240px; min-height: 100vh; background: #1E293B; position: fixed; left: 0; top: 0; bottom: 0; z-index: 40; display: flex; flex-direction: column; }
+        .main-content { margin-left: 240px; min-height: 100vh; background: #FAFAFA; }
+        .nav-item { display: flex; align-items: center; padding: 12px 20px; color: #94A3B8; font-size: 14px; transition: all 0.2s; border-left: 3px solid transparent; text-decoration: none; }
+        .nav-item:hover { color: #E2E8F0; background: rgba(255,255,255,0.05); }
+        .nav-item.active { color: #FFFFFF; background: rgba(48,135,204,0.15); border-left-color: #3087CC; }
+        .nav-item i { width: 20px; text-align: center; margin-right: 12px; font-size: 15px; }
+        .stat-card { position: relative; background: #fff; border-radius: 8px; padding: 20px 20px 20px 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); overflow: hidden; }
+        .stat-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+        .stat-card.orange::before { background: #F29100; }
+        .stat-card.green::before { background: #1BB975; }
+        .stat-card.red::before { background: #DF2027; }
+        .stat-card.blue::before { background: #3087CC; }
+        .bar-chart-bar { transition: height 0.5s ease; border-radius: 4px 4px 0 0; }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+        <div class="px-5 py-6 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-[#3087CC] flex items-center justify-center">
+                    <i class="fa-solid fa-hospital text-white text-sm"></i>
+                </div>
+                <div>
+                    <div class="text-white font-semibold text-[15px]">心理中心（校医院）</div>
+                    <div class="text-[#64748B] text-xs mt-0.5">校医院端</div>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 py-4">
+            <a href="hospital-dashboard.html" class="nav-item active"><i class="fa-solid fa-chart-line"></i>数据看板</a>
+            <a href="hospital-report-list.html" class="nav-item"><i class="fa-solid fa-table-list"></i>填报记录</a>
+            <a href="hospital-warning-list.html" class="nav-item"><i class="fa-solid fa-triangle-exclamation"></i>预警学生</a>
+        </nav>
+        <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-8 h-8 rounded-full bg-[#3087CC] flex items-center justify-center text-white text-xs font-bold">向</div>
+                <div>
+                    <div class="text-white text-sm">向慧 · 精神科</div>
+                </div>
+            </div>
+            <a href="../index.html" class="flex items-center gap-2 text-[#64748B] text-xs hover:text-[#94A3B8] transition-colors">
+                <i class="fa-solid fa-arrow-left"></i>返回导航页
+            </a>
+        </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <!-- 顶部标题栏 -->
+        <header class="bg-white px-8 py-5 flex items-center justify-between border-b border-gray-100">
+            <h1 class="text-lg font-semibold text-[#3C444F]">数据概览</h1>
+            <div class="flex items-center gap-3">
+                <span class="text-sm text-[#696F7D]">向慧</span>
+                <div class="w-8 h-8 rounded-full bg-[#3087CC] flex items-center justify-center text-white text-xs font-bold">向</div>
+            </div>
+        </header>
+
+        <div class="p-8">
+            <!-- 统计卡片 -->
+            <div class="grid grid-cols-3 gap-6 mb-8">
+                <div class="stat-card orange">
+                    <div class="text-[#9096A2] text-sm mb-2">今日就诊数</div>
+                    <div class="text-3xl font-bold text-[#3C444F]">12</div>
+                    <div class="text-xs text-[#9096A2] mt-1">较昨日 <span class="text-[#1BB975]">+3</span></div>
+                </div>
+                <div class="stat-card green">
+                    <div class="text-[#9096A2] text-sm mb-2">本月累计</div>
+                    <div class="text-3xl font-bold text-[#3C444F]">186</div>
+                    <div class="text-xs text-[#9096A2] mt-1">较上月 <span class="text-[#1BB975]">+22</span></div>
+                </div>
+                <div class="stat-card red">
+                    <div class="text-[#9096A2] text-sm mb-2">预警学生数</div>
+                    <div class="text-3xl font-bold text-[#3C444F]">28</div>
+                    <div class="text-xs text-[#9096A2] mt-1">高风险 <span class="text-[#DF2027]">5人</span></div>
+                </div>
+            </div>
+
+            <!-- 图表区域 -->
+            <div class="grid grid-cols-2 gap-6 mb-8">
+                <!-- 本月就诊趋势 -->
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                    <h3 class="text-[15px] font-semibold text-[#3C444F] mb-6">本月就诊趋势</h3>
+                    <div class="flex items-end justify-around gap-4" style="height: 200px;">
+                        <div class="flex flex-col items-center gap-2 flex-1">
+                            <div class="w-full max-w-[48px] bar-chart-bar bg-[#3087CC]" style="height: 60%;"></div>
+                            <span class="text-xs text-[#9096A2]">1月</span>
+                            <span class="text-xs font-medium text-[#3C444F]">120</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 flex-1">
+                            <div class="w-full max-w-[48px] bar-chart-bar bg-[#3087CC]" style="height: 75%;"></div>
+                            <span class="text-xs text-[#9096A2]">2月</span>
+                            <span class="text-xs font-medium text-[#3C444F]">150</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 flex-1">
+                            <div class="w-full max-w-[48px] bar-chart-bar bg-[#3087CC]" style="height: 85%;"></div>
+                            <span class="text-xs text-[#9096A2]">3月</span>
+                            <span class="text-xs font-medium text-[#3C444F]">168</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 flex-1">
+                            <div class="w-full max-w-[48px] bar-chart-bar bg-[#3087CC]" style="height: 80%;"></div>
+                            <span class="text-xs text-[#9096A2]">4月</span>
+                            <span class="text-xs font-medium text-[#3C444F]">160</span>
+                        </div>
+                        <div class="flex flex-col items-center gap-2 flex-1">
+                            <div class="w-full max-w-[48px] bar-chart-bar bg-[#3087CC]" style="height: 93%;"></div>
+                            <span class="text-xs text-[#9096A2]">5月</span>
+                            <span class="text-xs font-medium text-[#3C444F]">186</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 风险等级分布 -->
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                    <h3 class="text-[15px] font-semibold text-[#3C444F] mb-6">风险等级分布</h3>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <span class="text-[#696F7D]">低风险</span>
+                                <span class="text-[#3C444F] font-medium">60%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-5">
+                                <div class="bg-[#1BB975] h-5 rounded-full" style="width: 60%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <span class="text-[#696F7D]">中风险</span>
+                                <span class="text-[#3C444F] font-medium">25%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-5">
+                                <div class="bg-[#3087CC] h-5 rounded-full" style="width: 25%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <span class="text-[#696F7D]">高风险</span>
+                                <span class="text-[#3C444F] font-medium">10%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-5">
+                                <div class="bg-[#F29100] h-5 rounded-full" style="width: 10%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5">
+                                <span class="text-[#696F7D]">极高风险</span>
+                                <span class="text-[#3C444F] font-medium">5%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-5">
+                                <div class="bg-[#DF2027] h-5 rounded-full" style="width: 5%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最近填报记录 -->
+            <div class="bg-white rounded-lg shadow-sm">
+                <div class="px-6 py-4 border-b border-gray-100">
+                    <h3 class="text-[15px] font-semibold text-[#3C444F]">最近填报记录</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-[#F8FAFC]">
+                                <th class="text-left px-6 py-3 text-[#696F7D] font-medium">序号</th>
+                                <th class="text-left px-6 py-3 text-[#696F7D] font-medium">时间</th>
+                                <th class="text-left px-6 py-3 text-[#696F7D] font-medium">姓名</th>
+                                <th class="text-left px-6 py-3 text-[#696F7D] font-medium">诊断</th>
+                                <th class="text-left px-6 py-3 text-[#696F7D] font-medium">风险等级</th>
+                                <th class="text-left px-6 py-3 text-[#696F7D] font-medium">反馈状态</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-50">
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-6 py-3.5 text-[#9096A2]">1</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">2025-05-18 09:30</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">张思远</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">抑郁发作</td>
+                                <td class="px-6 py-3.5"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FFF5E5] text-[#F29100]">高风险</span></td>
+                                <td class="px-6 py-3.5"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FFF5E5] text-[#F29100]">待反馈</span></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-6 py-3.5 text-[#9096A2]">2</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">2025-05-18 10:15</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">李雨桐</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">焦虑状态</td>
+                                <td class="px-6 py-3.5"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E3F1F9] text-[#3087CC]">中风险</span></td>
+                                <td class="px-6 py-3.5"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E8FCF4] text-[#1BB975]">已反馈</span></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-6 py-3.5 text-[#9096A2]">3</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">2025-05-18 11:00</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">王浩然</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">睡眠障碍</td>
+                                <td class="px-6 py-3.5"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E8FCF4] text-[#1BB975]">低风险</span></td>
+                                <td class="px-6 py-3.5"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E8FCF4] text-[#1BB975]">已反馈</span></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-6 py-3.5 text-[#9096A2]">4</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">2025-05-17 14:20</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">陈思琪</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">双相情感障碍</td>
+                                <td class="px-6 py-3.5"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FCE8EA] text-[#DF2027]">极高风险</span></td>
+                                <td class="px-6 py-3.5"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#FFF5E5] text-[#F29100]">待反馈</span></td>
+                            </tr>
+                            <tr class="hover:bg-[#F8FAFC] transition-colors">
+                                <td class="px-6 py-3.5 text-[#9096A2]">5</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">2025-05-17 16:00</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">刘子涵</td>
+                                <td class="px-6 py-3.5 text-[#3C444F]">焦虑抑郁状态</td>
+                                <td class="px-6 py-3.5"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E3F1F9] text-[#3087CC]">中风险</span></td>
+                                <td class="px-6 py-3.5"><span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-medium bg-[#E8FCF4] text-[#1BB975]">已反馈</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

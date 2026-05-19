@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>就诊信息填报 - 心理中心（校医院）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: OPPOSans, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #FAFAFA; color: #3C444F; }
+        .sidebar { width: 240px; min-height: 100vh; background: #1E293B; position: fixed; left: 0; top: 0; bottom: 0; z-index: 40; display: flex; flex-direction: column; }
+        .main-content { margin-left: 240px; min-height: 100vh; background: #FAFAFA; }
+        .nav-item { display: flex; align-items: center; padding: 12px 20px; color: #94A3B8; font-size: 14px; transition: all 0.2s; border-left: 3px solid transparent; text-decoration: none; }
+        .nav-item:hover { color: #E2E8F0; background: rgba(255,255,255,0.05); }
+        .nav-item.active { color: #FFFFFF; background: rgba(48,135,204,0.15); border-left-color: #3087CC; }
+        .nav-item i { width: 20px; text-align: center; margin-right: 12px; font-size: 15px; }
+        .form-label { display: block; font-size: 13px; color: #696F7D; margin-bottom: 6px; font-weight: 500; }
+        .form-input { width: 100%; padding: 8px 12px; border: 1px solid #E2E8F0; border-radius: 6px; font-size: 14px; color: #3C444F; background: #fff; transition: border-color 0.2s; outline: none; font-family: inherit; }
+        .form-input:focus { border-color: #3087CC; box-shadow: 0 0 0 3px rgba(48,135,204,0.1); }
+        .form-input::placeholder { color: #9096A2; }
+        select.form-input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%239096A2' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+        textarea.form-input { resize: vertical; min-height: 80px; }
+        .section-title { font-size: 15px; font-weight: 600; color: #3C444F; padding-bottom: 12px; border-bottom: 1px solid #E2E8F0; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+        .section-title i { color: #3087CC; font-size: 14px; }
+        .radio-group, .checkbox-group { display: flex; flex-wrap: wrap; gap: 12px; }
+        .radio-label, .checkbox-label { display: flex; align-items: center; gap: 6px; font-size: 14px; color: #3C444F; cursor: pointer; padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; transition: all 0.2s; }
+        .radio-label:hover, .checkbox-label:hover { border-color: #3087CC; background: #F0F7FC; }
+        .radio-label input:checked + span, .checkbox-label input:checked + span { color: #3087CC; font-weight: 500; }
+        .radio-label:has(input:checked), .checkbox-label:has(input:checked) { border-color: #3087CC; background: #E3F1F9; }
+        input[type="radio"], input[type="checkbox"] { accent-color: #3087CC; }
+        .toggle-switch { position: relative; width: 44px; height: 24px; background: #CBD5E1; border-radius: 12px; cursor: pointer; transition: background 0.3s; }
+        .toggle-switch.active { background: #3087CC; }
+        .toggle-switch::after { content: ''; position: absolute; width: 20px; height: 20px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: transform 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+        .toggle-switch.active::after { transform: translateX(20px); }
+        .risk-level-btn { padding: 8px 20px; border: 2px solid #E2E8F0; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; background: #fff; }
+        .risk-level-btn.low { color: #1BB975; }
+        .risk-level-btn.low:hover, .risk-level-btn.low.selected { background: #E8FCF4; border-color: #1BB975; }
+        .risk-level-btn.mid { color: #3087CC; }
+        .risk-level-btn.mid:hover, .risk-level-btn.mid.selected { background: #E3F1F9; border-color: #3087CC; }
+        .risk-level-btn.high { color: #F29100; }
+        .risk-level-btn.high:hover, .risk-level-btn.high.selected { background: #FFF5E5; border-color: #F29100; }
+        .risk-level-btn.extreme { color: #DF2027; }
+        .risk-level-btn.extreme:hover, .risk-level-btn.extreme.selected { background: #FCE8EA; border-color: #DF2027; }
+    </style>
+</head>
+<body>
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+        <div class="px-5 py-6 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-[#3087CC] flex items-center justify-center">
+                    <i class="fa-solid fa-hospital text-white text-sm"></i>
+                </div>
+                <div>
+                    <div class="text-white font-semibold text-[15px]">心理中心（校医院）</div>
+                    <div class="text-[#64748B] text-xs mt-0.5">校医院端</div>
+                </div>
+            </div>
+        </div>
+        <nav class="flex-1 py-4">
+            <a href="hospital-dashboard.html" class="nav-item"><i class="fa-solid fa-chart-line"></i>数据看板</a>
+            <a href="hospital-report-list.html" class="nav-item active"><i class="fa-solid fa-table-list"></i>填报记录</a>
+            <a href="hospital-warning-list.html" class="nav-item"><i class="fa-solid fa-triangle-exclamation"></i>预警学生</a>
+        </nav>
+        <div class="border-t border-white/10 p-4">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-8 h-8 rounded-full bg-[#3087CC] flex items-center justify-center text-white text-xs font-bold">向</div>
+                <div><div class="text-white text-sm">向慧 · 精神科</div></div>
+            </div>
+            <a href="../index.html" class="flex items-center gap-2 text-[#64748B] text-xs hover:text-[#94A3B8] transition-colors">
+                <i class="fa-solid fa-arrow-left"></i>返回导航页
+            </a>
+        </div>
+    </aside>
+
+    <!-- 主内容区 -->
+    <main class="main-content">
+        <header class="bg-white px-8 py-5 flex items-center justify-between border-b border-gray-100">
+            <h1 class="text-lg font-semibold text-[#3C444F]">就诊信息填报</h1>
+            <div class="flex items-center gap-3">
+                <span class="text-sm text-[#696F7D]">向慧</span>
+                <div class="w-8 h-8 rounded-full bg-[#3087CC] flex items-center justify-center text-white text-xs font-bold">向</div>
+            </div>
+        </header>
+
+        <div class="p-8">
+            <form>
+                <!-- 基本信息 -->
+                <div class="bg-white rounded-lg p-6 shadow-sm mb-6">
+                    <div class="section-title"><i class="fa-solid fa-user"></i>基本信息</div>
+                    <div class="grid grid-cols-3 gap-x-6 gap-y-5">
+                        <div>
+                            <label class="form-label">就诊时间 <span class="text-[#DF2027]">*</span></label>
+                            <input type="datetime-local" class="form-input" value="2025-05-18T09:30">
+                        </div>
+                        <div>
+                            <label class="form-label">姓名 <span class="text-[#DF2027]">*</span></label>
+                            <input type="text" class="form-input" placeholder="请输入患者姓名">
+                        </div>
+                        <div>
+                            <label class="form-label">人员类别 <span class="text-[#DF2027]">*</span></label>
+                            <select class="form-input">
+                                <option value="">请选择</option>
+                                <option>学生</option>
+                                <option>职工</option>
+                                <option>外来</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">就诊方式</label>
+                            <select class="form-input">
+                                <option value="">请选择</option>
+                                <option>独自</option>
+                                <option>家属陪同</option>
+                                <option>辅导员陪同</option>
+                                <option>其他人陪同</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">性别 <span class="text-[#DF2027]">*</span></label>
+                            <div class="radio-group mt-1">
+                                <label class="radio-label"><input type="radio" name="gender" value="男"><span>男</span></label>
+                                <label class="radio-label"><input type="radio" name="gender" value="女"><span>女</span></label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label">年龄</label>
+                            <input type="number" class="form-input" placeholder="请输入年龄">
+                        </div>
+                        <div>
+                            <label class="form-label">籍贯</label>
+                            <input type="text" class="form-input" placeholder="请输入籍贯">
+                        </div>
+                        <div>
+                            <label class="form-label">住址</label>
+                            <input type="text" class="form-input" placeholder="请输入住址">
+                        </div>
+                        <div>
+                            <label class="form-label">身份证号</label>
+                            <input type="text" class="form-input" placeholder="请输入身份证号">
+                        </div>
+                        <div>
+                            <label class="form-label">学院</label>
+                            <input type="text" class="form-input" placeholder="请输入学院">
+                        </div>
+                        <div>
+                            <label class="form-label">专业</label>
+                            <input type="text" class="form-input" placeholder="请输入专业">
+                        </div>
+                        <div>
+                            <label class="form-label">年级</label>
+                            <input type="text" class="form-input" placeholder="请输入年级">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 诊疗信息 -->
+                <div class="bg-white rounded-lg p-6 shadow-sm mb-6">
+                    <div class="section-title"><i class="fa-solid fa-stethoscope"></i>诊疗信息</div>
+                    <div class="grid grid-cols-3 gap-x-6 gap-y-5">
+                        <div>
+                            <label class="form-label">首诊/复诊 <span class="text-[#DF2027]">*</span></label>
+                            <div class="radio-group mt-1">
+                                <label class="radio-label"><input type="radio" name="visitType" value="首诊"><span>首诊</span></label>
+                                <label class="radio-label"><input type="radio" name="visitType" value="复诊"><span>复诊</span></label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label">诊断 <span class="text-[#DF2027]">*</span></label>
+                            <select class="form-input">
+                                <option value="">请选择诊断</option>
+                                <option>睡眠障碍</option>
+                                <option>心境情感障碍</option>
+                                <option>抑郁发作</option>
+                                <option>抑郁状态</option>
+                                <option>焦虑状态</option>
+                                <option>焦虑抑郁状态</option>
+                                <option>焦虑障碍</option>
+                                <option>ADHD</option>
+                                <option>双相情感障碍</option>
+                                <option>强迫性障碍</option>
+                                <option>恶劣心境</option>
+                                <option>进食障碍</option>
+                                <option>继发性失眠</option>
+                                <option>急性应激反应</option>
+                                <option>创伤后应激障碍</option>
+                                <option>强迫状态</option>
+                                <option>精神分裂症</option>
+                                <option>非典型抑郁症</option>
+                                <option>混合性焦虑和抑郁障碍</option>
+                                <option>非典型双相情感障碍</option>
+                                <option>心理咨询</option>
+                                <option>精神障碍</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">就诊医生 <span class="text-[#DF2027]">*</span></label>
+                            <select class="form-input">
+                                <option value="">请选择医生</option>
+                                <option selected>向慧</option>
+                                <option>袁秀洪</option>
+                                <option>贺莹</option>
+                                <option>王馥香</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2">
+                            <label class="form-label">主要症状</label>
+                            <textarea class="form-input" placeholder="请描述主要症状" rows="2"></textarea>
+                        </div>
+                        <div>
+                            <label class="form-label">病情变化</label>
+                            <select class="form-input">
+                                <option value="">请选择</option>
+                                <option>好转</option>
+                                <option>无变化</option>
+                                <option>进展中</option>
+                                <option>病情加重</option>
+                                <option>复燃</option>
+                                <option>复发</option>
+                                <option>变更诊断</option>
+                                <option>自杀</option>
+                                <option>住院</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">共患病</label>
+                            <select class="form-input">
+                                <option value="">请选择</option>
+                                <option>无</option>
+                                <option>高血压</option>
+                                <option>糖尿病</option>
+                                <option>冠心病</option>
+                                <option>心功能不全</option>
+                                <option>肾功能不全</option>
+                                <option>肝功能不全</option>
+                                <option>脑卒中</option>
+                                <option>肿瘤</option>
+                                <option>慢阻肺/支扩</option>
+                                <option>青光眼</option>
+                                <option>甲状腺功能障碍病</option>
+                                <option>癫痫病史</option>
+                                <option>皮肤科疾病</option>
+                                <option>其它（外伤等）</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2">
+                            <label class="form-label">治疗</label>
+                            <textarea class="form-input" placeholder="请描述治疗方案" rows="2"></textarea>
+                        </div>
+                        <div class="col-span-2">
+                            <label class="form-label">TESS（药物不良反应）</label>
+                            <select class="form-input">
+                                <option value="">请选择</option>
+                                <option>暂无</option>
+                                <option>恶心</option>
+                                <option>失眠</option>
+                                <option>兴奋与激越</option>
+                                <option>情绪抑郁</option>
+                                <option>活动增加</option>
+                                <option>活动减少</option>
+                                <option>嗜睡</option>
+                                <option>神经系统（肌强直、静坐不能、震颤、扭转性痉挛）</option>
+                                <option>自主神经系统（口干、鼻塞、视力模糊、便秘、唾液增多、出汗）</option>
+                                <option>心血管系统（头昏和昏厥、心动过速、心电图异常）</option>
+                                <option>其他（皮肤症状、体重增加、体重减轻、食欲减退或厌食、头痛、性功能异常、迟发性运动障碍）</option>
+                                <option>呕吐</option>
+                                <option>腹泻</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 风险评估 -->
+                <div class="bg-white rounded-lg p-6 shadow-sm mb-6">
+                    <div class="section-title"><i class="fa-solid fa-shield-halved"></i>风险评估</div>
+                    <div class="grid grid-cols-3 gap-x-6 gap-y-5">
+                        <div>
+                            <label class="form-label">风险评估</label>
+                            <select class="form-input">
+                                <option value="">请选择</option>
+                                <option>暂未发现</option>
+                                <option>自杀</option>
+                                <option>自伤</option>
+                                <option>伤人</option>
+                                <option>毁物</option>
+                                <option>外走</option>
+                                <option>躯体疾病</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label">风险等级 <span class="text-[#DF2027]">*</span></label>
+                            <div class="flex gap-3 mt-1">
+                                <button type="button" class="risk-level-btn low" onclick="selectRisk(this)">低</button>
+                                <button type="button" class="risk-level-btn mid" onclick="selectRisk(this)">中</button>
+                                <button type="button" class="risk-level-btn high" onclick="selectRisk(this)">高</button>
+                                <button type="button" class="risk-level-btn extreme" onclick="selectRisk(this)">极高</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label">资源</label>
+                            <div class="radio-group mt-1">
+                                <label class="radio-label"><input type="radio" name="resource" value="少"><span>少</span></label>
+                                <label class="radio-label"><input type="radio" name="resource" value="一般"><span>一般</span></label>
+                                <label class="radio-label"><input type="radio" name="resource" value="多"><span>多</span></label>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="form-label">是否预警</label>
+                            <div class="flex items-center gap-3 mt-2">
+                                <div class="toggle-switch" onclick="this.classList.toggle('active')"></div>
+                                <span class="text-sm text-[#696F7D]">开启后将纳入预警学生名单</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 联系信息 -->
+                <div class="bg-white rounded-lg p-6 shadow-sm mb-6">
+                    <div class="section-title"><i class="fa-solid fa-address-book"></i>联系信息</div>
+                    <div class="grid grid-cols-3 gap-x-6 gap-y-5">
+                        <div>
+                            <label class="form-label">联系方式</label>
+                            <input type="text" class="form-input" placeholder="请输入联系方式">
+                        </div>
+                        <div>
+                            <label class="form-label">家长姓名</label>
+                            <input type="text" class="form-input" placeholder="请输入家长姓名">
+                        </div>
+                        <div>
+                            <label class="form-label">家长电话</label>
+                            <input type="text" class="form-input" placeholder="请输入家长电话">
+                        </div>
+                        <div class="col-span-3">
+                            <label class="form-label">备注</label>
+                            <textarea class="form-input" placeholder="请输入备注信息" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 底部按钮 -->
+                <div class="flex justify-end gap-4">
+                    <button type="reset" class="px-8 py-2.5 border border-gray-300 rounded-lg text-sm text-[#696F7D] hover:bg-gray-50 transition-colors">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>重置
+                    </button>
+                    <button type="button" onclick="if(confirm('确认提交就诊信息？')){alert('提交成功！');location.href='hospital-report-list.html'}" class="px-8 py-2.5 bg-[#3087CC] text-white rounded-lg text-sm font-medium hover:bg-[#006DAD] transition-colors shadow-sm">
+                        <i class="fa-solid fa-paper-plane mr-1"></i>提交填报
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function selectRisk(btn) {
+            document.querySelectorAll('.risk-level-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+    </script>
+</body>
+</html>

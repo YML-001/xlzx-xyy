@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据看板 - 后台管理系统</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @font-face { font-family: 'OPPOSans'; src: local('OPPOSans'); }
+        * { font-family: 'OPPOSans', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+
+        .sidebar {
+            width: 240px; min-height: 100vh; background: #1E293B;
+            position: fixed; left: 0; top: 0; bottom: 0; z-index: 40;
+        }
+        .main-content { margin-left: 240px; min-height: 100vh; background: #FAFAFA; }
+        .nav-item {
+            display: flex; align-items: center; padding: 12px 20px; color: #94A3B8;
+            font-size: 14px; transition: all 0.2s; border-left: 3px solid transparent; text-decoration: none;
+        }
+        .nav-item:hover { color: #E2E8F0; background: rgba(255,255,255,0.05); }
+        .nav-item.active { color: #FFFFFF; background: rgba(48,135,204,0.15); border-left-color: #3087CC; }
+        .nav-item i { width: 20px; text-align: center; margin-right: 12px; font-size: 15px; }
+
+        .stat-card {
+            background: #FFFFFF; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+            padding: 20px; display: flex; align-items: center; gap: 16px;
+            position: relative; overflow: hidden;
+        }
+        .stat-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+        .stat-card.orange::before { background: #F29100; }
+        .stat-card.green::before { background: #1BB975; }
+        .stat-card.blue::before { background: #3087CC; }
+        .stat-card.red::before { background: #DF2027; }
+
+        .stat-icon {
+            width: 48px; height: 48px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 20px;
+        }
+        .stat-icon.orange { background: #FFF5E5; color: #F29100; }
+        .stat-icon.green { background: #E8FCF4; color: #1BB975; }
+        .stat-icon.blue { background: #E3F1F9; color: #3087CC; }
+        .stat-icon.red { background: #FCE8EA; color: #DF2027; }
+
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th {
+            background: #E3F1F9; padding: 12px 16px; text-align: left;
+            font-size: 13px; font-weight: 600; color: #3C444F; border-bottom: 1px solid #BADEF3;
+        }
+        .data-table td {
+            padding: 12px 16px; font-size: 13px; color: #696F7D; border-bottom: 1px solid #F1F5F9;
+        }
+        .data-table tr:hover td { background: #F8FAFC; }
+
+        .bar-chart-bar {
+            transition: height 0.6s ease;
+        }
+        .progress-bar-bg {
+            background: #F1F5F9; border-radius: 4px; height: 8px; overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%; border-radius: 4px; transition: width 0.6s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 侧边栏 -->
+    <aside class="sidebar flex flex-col">
+        <div class="p-5 border-b border-gray-700">
+            <h1 class="text-white text-base font-bold">心理中心（校医院）</h1>
+            <p class="text-gray-400 text-xs mt-1">后台管理系统</p>
+        </div>
+        <nav class="flex-1 py-4">
+            <a href="admin-dashboard.html" class="nav-item active">
+                <i class="fa-solid fa-chart-column"></i>数据看板
+            </a>
+            <a href="admin-records.html" class="nav-item">
+                <i class="fa-solid fa-folder-open"></i>就诊记录
+            </a>
+            <a href="admin-warning.html" class="nav-item">
+                <i class="fa-solid fa-bell"></i>预警管理
+            </a>
+        </nav>
+        <div class="p-4 border-t border-gray-700">
+            <div class="flex items-center gap-3 mb-3">
+                <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-bold">管</div>
+                <div>
+                    <div class="text-white text-sm">管理员</div>
+                    <div class="text-gray-400 text-xs">系统管理员</div>
+                </div>
+            </div>
+            <a href="../index.html" class="text-gray-400 text-xs hover:text-white transition flex items-center gap-1">
+                <i class="fa-solid fa-arrow-left"></i>返回导航页
+            </a>
+        </div>
+    </aside>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+        <!-- 顶部 -->
+        <div class="bg-white border-b border-gray-200 px-8 py-5 flex items-center justify-between">
+            <div>
+                <h2 class="text-xl font-bold" style="color:#3C444F;">数据概览</h2>
+                <p class="text-sm mt-1" style="color:#9096A2;">全面了解系统运行数据</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button class="px-4 py-2 text-sm rounded-lg text-white" style="background:#3087CC;">本周</button>
+                <button class="px-4 py-2 text-sm rounded-lg border" style="color:#696F7D; border-color:#E2E8F0;">本月</button>
+                <button class="px-4 py-2 text-sm rounded-lg border" style="color:#696F7D; border-color:#E2E8F0;">本学期</button>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <!-- 统计卡片 -->
+            <div class="grid grid-cols-2 gap-5 mb-8">
+                <div class="stat-card blue">
+                    <div class="stat-icon blue"><i class="fa-solid fa-hospital-user"></i></div>
+                    <div>
+                        <div class="text-sm" style="color:#9096A2;">总就诊数</div>
+                        <div class="text-2xl font-bold mt-1" style="color:#3C444F;">1,286</div>
+                        <div class="text-xs mt-1" style="color:#1BB975;"><i class="fa-solid fa-arrow-up"></i> 较上月 +12.5%</div>
+                    </div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-icon green"><i class="fa-solid fa-calendar-plus"></i></div>
+                    <div>
+                        <div class="text-sm" style="color:#9096A2;">本月新增</div>
+                        <div class="text-2xl font-bold mt-1" style="color:#3C444F;">128</div>
+                        <div class="text-xs mt-1" style="color:#1BB975;"><i class="fa-solid fa-arrow-up"></i> 较上月 +8.3%</div>
+                    </div>
+                </div>
+                <div class="stat-card orange">
+                    <div class="stat-icon orange"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div>
+                        <div class="text-sm" style="color:#9096A2;">预警学生数</div>
+                        <div class="text-2xl font-bold mt-1" style="color:#3C444F;">45</div>
+                        <div class="text-xs mt-1" style="color:#F29100;">需要持续关注</div>
+                    </div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-icon red"><i class="fa-solid fa-shield-exclamation"></i></div>
+                    <div>
+                        <div class="text-sm" style="color:#9096A2;">高危学生</div>
+                        <div class="text-2xl font-bold mt-1" style="color:#3C444F;">8</div>
+                        <div class="text-xs mt-1" style="color:#DF2027;">需立即干预</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 图表区 -->
+            <div class="grid grid-cols-2 gap-5 mb-8">
+                <!-- 月度就诊趋势 -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="font-bold text-base mb-6" style="color:#3C444F;">月度就诊趋势</h3>
+                    <div class="flex items-end gap-4 h-48">
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full rounded-t-md bar-chart-bar" style="background:#3087CC; height:60%;"></div>
+                            <span class="text-xs" style="color:#9096A2;">1月</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full rounded-t-md bar-chart-bar" style="background:#3087CC; height:45%;"></div>
+                            <span class="text-xs" style="color:#9096A2;">2月</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full rounded-t-md bar-chart-bar" style="background:#3087CC; height:75%;"></div>
+                            <span class="text-xs" style="color:#9096A2;">3月</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full rounded-t-md bar-chart-bar" style="background:#3087CC; height:85%;"></div>
+                            <span class="text-xs" style="color:#9096A2;">4月</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full rounded-t-md bar-chart-bar" style="background:#3087CC; height:95%;"></div>
+                            <span class="text-xs" style="color:#9096A2;">5月</span>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center gap-2">
+                            <div class="w-full rounded-t-md bar-chart-bar" style="background:#E3F1F9; height:40%; border:1px dashed #3087CC;"></div>
+                            <span class="text-xs" style="color:#9096A2;">6月</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between mt-3 text-xs" style="color:#9096A2;">
+                        <span>数据量(人次)</span>
+                        <div class="flex items-center gap-4">
+                            <span><span class="inline-block w-3 h-3 rounded-sm mr-1" style="background:#3087CC;"></span>已统计</span>
+                            <span><span class="inline-block w-3 h-3 rounded-sm mr-1 border border-dashed" style="border-color:#3087CC; background:#E3F1F9;"></span>预测</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 风险等级分布 -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="font-bold text-base mb-6" style="color:#3C444F;">风险等级分布</h3>
+                    <div class="space-y-5">
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span style="color:#696F7D;">低风险</span>
+                                <span class="font-bold" style="color:#1BB975;">680人 (52.9%)</span>
+                            </div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:52.9%; background:#1BB975;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span style="color:#696F7D;">中风险</span>
+                                <span class="font-bold" style="color:#3087CC;">358人 (27.8%)</span>
+                            </div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:27.8%; background:#3087CC;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span style="color:#696F7D;">高风险</span>
+                                <span class="font-bold" style="color:#F29100;">198人 (15.4%)</span>
+                            </div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:15.4%; background:#F29100;"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between mb-2 text-sm">
+                                <span style="color:#696F7D;">极高风险</span>
+                                <span class="font-bold" style="color:#DF2027;">50人 (3.9%)</span>
+                            </div>
+                            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:3.9%; background:#DF2027;"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 诊断类型 + 医生工作量 -->
+            <div class="grid grid-cols-2 gap-5 mb-8">
+                <!-- 诊断类型TOP10 -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="font-bold text-base mb-5" style="color:#3C444F;">诊断类型 TOP10</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm w-32 truncate" style="color:#696F7D;">焦虑障碍</span>
+                            <div class="flex-1 progress-bar-bg"><div class="progress-bar-fill" style="width:85%; background:#3087CC;"></div></div>
+                            <span class="text-sm font-bold w-10 text-right" style="color:#3C444F;">218</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm w-32 truncate" style="color:#696F7D;">抑郁障碍</span>
+                            <div class="flex-1 progress-bar-bg"><div class="progress-bar-fill" style="width:72%; background:#3087CC;"></div></div>
+                            <span class="text-sm font-bold w-10 text-right" style="color:#3C444F;">185</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm w-32 truncate" style="color:#696F7D;">睡眠障碍</span>
+                            <div class="flex-1 progress-bar-bg"><div class="progress-bar-fill" style="width:58%; background:#3087CC;"></div></div>
+                            <span class="text-sm font-bold w-10 text-right" style="color:#3C444F;">149</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm w-32 truncate" style="color:#696F7D;">适应障碍</span>
+                            <div class="flex-1 progress-bar-bg"><div class="progress-bar-fill" style="width:48%; background:#3087CC;"></div></div>
+                            <span class="text-sm font-bold w-10 text-right" style="color:#3C444F;">123</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm w-32 truncate" style="color:#696F7D;">强迫障碍</span>
+                            <div class="flex-1 progress-bar-bg"><div class="progress-bar-fill" style="width:35%; background:#3087CC;"></div></div>
+                            <span class="text-sm font-bold w-10 text-right" style="color:#3C444F;">89</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm w-32 truncate" style="color:#696F7D;">人际关系问题</span>
+                            <div class="flex-1 progress-bar-bg"><div class="progress-bar-fill" style="width:30%; background:#3087CC;"></div></div>
+                            <span class="text-sm font-bold w-10 text-right" style="color:#3C444F;">78</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm w-32 truncate" style="color:#696F7D;">学业压力</span>
+                            <div class="flex-1 progress-bar-bg"><div class="progress-bar-fill" style="width:26%; background:#3087CC;"></div></div>
+                            <span class="text-sm font-bold w-10 text-right" style="color:#3C444F;">67</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm w-32 truncate" style="color:#696F7D;">情感问题</span>
+                            <div class="flex-1 progress-bar-bg"><div class="progress-bar-fill" style="width:22%; background:#3087CC;"></div></div>
+                            <span class="text-sm font-bold w-10 text-right" style="color:#3C444F;">56</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm w-32 truncate" style="color:#696F7D;">进食障碍</span>
+                            <div class="flex-1 progress-bar-bg"><div class="progress-bar-fill" style="width:15%; background:#3087CC;"></div></div>
+                            <span class="text-sm font-bold w-10 text-right" style="color:#3C444F;">38</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="text-sm w-32 truncate" style="color:#696F7D;">躯体化障碍</span>
+                            <div class="flex-1 progress-bar-bg"><div class="progress-bar-fill" style="width:12%; background:#3087CC;"></div></div>
+                            <span class="text-sm font-bold w-10 text-right" style="color:#3C444F;">31</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 就诊医生工作量 -->
+                <div class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="font-bold text-base mb-5" style="color:#3C444F;">就诊医生工作量</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-4 p-4 rounded-lg" style="background:#F8FAFC;">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-content-center text-white text-sm font-bold flex items-center justify-center" style="background:#3087CC;">向</div>
+                            <div class="flex-1">
+                                <div class="text-sm font-bold" style="color:#3C444F;">向慧</div>
+                                <div class="text-xs mt-1" style="color:#9096A2;">精神科 · 主任医师</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold" style="color:#3087CC;">386</div>
+                                <div class="text-xs" style="color:#9096A2;">接诊数</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-lg" style="background:#F8FAFC;">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold" style="background:#1BB975;">袁</div>
+                            <div class="flex-1">
+                                <div class="text-sm font-bold" style="color:#3C444F;">袁秀洪</div>
+                                <div class="text-xs mt-1" style="color:#9096A2;">精神科 · 副主任医师</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold" style="color:#3087CC;">342</div>
+                                <div class="text-xs" style="color:#9096A2;">接诊数</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-lg" style="background:#F8FAFC;">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold" style="background:#F29100;">贺</div>
+                            <div class="flex-1">
+                                <div class="text-sm font-bold" style="color:#3C444F;">贺莹</div>
+                                <div class="text-xs mt-1" style="color:#9096A2;">精神科 · 主治医师</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold" style="color:#3087CC;">298</div>
+                                <div class="text-xs" style="color:#9096A2;">接诊数</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4 p-4 rounded-lg" style="background:#F8FAFC;">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-sm font-bold" style="background:#9096A2;">王</div>
+                            <div class="flex-1">
+                                <div class="text-sm font-bold" style="color:#3C444F;">王馥香</div>
+                                <div class="text-xs mt-1" style="color:#9096A2;">精神科 · 主治医师</div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-lg font-bold" style="color:#3087CC;">260</div>
+                                <div class="text-xs" style="color:#9096A2;">接诊数</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 最近预警学生 -->
+            <div class="bg-white rounded-lg shadow-sm p-6">
+                <h3 class="font-bold text-base mb-5" style="color:#3C444F;">最近预警学生</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>性别</th>
+                            <th>学院</th>
+                            <th>诊断</th>
+                            <th>风险等级</th>
+                            <th>就诊医生</th>
+                            <th>最近就诊</th>
+                            <th>反馈状态</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">张同学</td>
+                            <td>男</td>
+                            <td>计算机学院</td>
+                            <td>焦虑障碍</td>
+                            <td><span class="px-2 py-1 rounded text-xs text-white" style="background:#DF2027;">极高</span></td>
+                            <td>向慧</td>
+                            <td>2025-05-15</td>
+                            <td><span class="px-2 py-1 rounded text-xs" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">李同学</td>
+                            <td>女</td>
+                            <td>文学院</td>
+                            <td>抑郁障碍</td>
+                            <td><span class="px-2 py-1 rounded text-xs text-white" style="background:#F29100;">高</span></td>
+                            <td>袁秀洪</td>
+                            <td>2025-05-14</td>
+                            <td><span class="px-2 py-1 rounded text-xs" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">王同学</td>
+                            <td>男</td>
+                            <td>机械工程学院</td>
+                            <td>睡眠障碍</td>
+                            <td><span class="px-2 py-1 rounded text-xs text-white" style="background:#F29100;">高</span></td>
+                            <td>贺莹</td>
+                            <td>2025-05-13</td>
+                            <td><span class="px-2 py-1 rounded text-xs" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">赵同学</td>
+                            <td>女</td>
+                            <td>外国语学院</td>
+                            <td>强迫障碍</td>
+                            <td><span class="px-2 py-1 rounded text-xs text-white" style="background:#3087CC;">中</span></td>
+                            <td>王馥香</td>
+                            <td>2025-05-12</td>
+                            <td><span class="px-2 py-1 rounded text-xs" style="background:#E8FCF4; color:#1BB975;">已反馈</span></td>
+                        </tr>
+                        <tr>
+                            <td style="color:#3C444F; font-weight:600;">陈同学</td>
+                            <td>男</td>
+                            <td>商学院</td>
+                            <td>适应障碍</td>
+                            <td><span class="px-2 py-1 rounded text-xs text-white" style="background:#DF2027;">极高</span></td>
+                            <td>向慧</td>
+                            <td>2025-05-11</td>
+                            <td><span class="px-2 py-1 rounded text-xs" style="background:#FFF5E5; color:#F29100;">待反馈</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

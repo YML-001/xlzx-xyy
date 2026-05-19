@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>记录详情 - 心理中心</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3087CC',
+            'primary-light': '#E3F1F9',
+            'primary-dark': '#006DAD',
+            success: '#1BB975',
+            'success-bg': '#E8FCF4',
+            'success-border': '#A7F3D0',
+            warning: '#F29100',
+            'warning-bg': '#FFF5E5',
+            'warning-border': '#FFE0B3',
+            error: '#DF2027',
+            'error-bg': '#FCE8EA',
+            'error-border': '#F6BCBE',
+            'text-primary': '#3C444F',
+            'text-secondary': '#696F7D',
+            'text-muted': '#9096A2',
+            placeholder: '#ABB0BA',
+            border: '#C8CAD1',
+            'page-bg': '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ["'OPPOSans'", '-apple-system', "'PingFang SC'", "'Microsoft YaHei'", 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(0,0,0,0.06)',
+            top: '0 -1px 4px rgba(0,0,0,0.06)',
+          },
+          borderRadius: { card: '8px' }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { background: #E3F1F9; }
+    body { font-family: 'OPPOSans', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #FAFAFA; color: #3C444F; }
+    .phone-shell {
+      width: 375px; min-height: 100vh; margin: 0 auto; position: relative;
+      background: #FAFAFA; box-shadow: 0 0 40px rgba(0,0,0,0.12);
+    }
+    @media (min-width: 500px) {
+      html { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+      .phone-shell { min-height: 812px; border-radius: 32px; overflow: hidden; margin: 20px auto; border: 8px solid #1a1a1a; }
+    }
+    @media (max-width: 499px) { .phone-shell { width: 100%; } }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    .info-row { display: flex; padding: 10px 0; border-bottom: 1px solid #f3f4f6; }
+    .info-label { width: 80px; font-size: 13px; color: #9096A2; flex-shrink: 0; }
+    .info-value { font-size: 13px; color: #3C444F; flex: 1; }
+  </style>
+</head>
+<body>
+<div class="phone-shell">
+  <!-- 顶部导航 -->
+  <div class="sticky top-0 z-10 bg-white border-b border-gray-100">
+    <div class="flex items-center h-11 px-4 pt-10 pb-3">
+      <a href="app-report-list.html" class="mr-3">
+        <i class="fa-solid fa-chevron-left text-text-primary"></i>
+      </a>
+      <h1 class="text-base font-semibold flex-1 text-center pr-6">记录详情</h1>
+    </div>
+  </div>
+
+  <!-- 内容区 -->
+  <div class="px-4 pt-4 pb-24">
+    <!-- 患者信息卡片 -->
+    <div class="bg-white rounded-card shadow-card p-4 mb-4">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 bg-primary-light rounded-full flex items-center justify-center">
+          <i class="fa-solid fa-user text-primary text-lg"></i>
+        </div>
+        <div>
+          <h3 class="font-semibold text-sm">张同学</h3>
+          <p class="text-xs text-text-muted mt-0.5">男 · 21岁 · 计算机学院 软件工程 大三</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 基本信息 -->
+    <div class="bg-white rounded-card shadow-card p-4 mb-4">
+      <h4 class="text-sm font-semibold mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-circle-info text-primary text-xs"></i> 基本信息
+      </h4>
+      <div class="info-row">
+        <span class="info-label">就诊时间</span>
+        <span class="info-value">2026-05-18 10:30</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">人员类别</span>
+        <span class="info-value">学生</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">就诊方式</span>
+        <span class="info-value">辅导员陪同</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">籍贯</span>
+        <span class="info-value">湖南长沙</span>
+      </div>
+      <div class="info-row" style="border-bottom:none;">
+        <span class="info-label">身份证号</span>
+        <span class="info-value">430104****1234</span>
+      </div>
+    </div>
+
+    <!-- 诊疗信息 -->
+    <div class="bg-white rounded-card shadow-card p-4 mb-4">
+      <h4 class="text-sm font-semibold mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-stethoscope text-primary text-xs"></i> 诊疗信息
+      </h4>
+      <div class="info-row">
+        <span class="info-label">就诊类型</span>
+        <span class="info-value">首诊</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">诊断</span>
+        <span class="info-value">抑郁发作</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">就诊医生</span>
+        <span class="info-value">向慧</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">主要症状</span>
+        <span class="info-value">情绪低落、兴趣减退、失眠近2周，有自伤行为</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">病情变化</span>
+        <span class="info-value">进展中</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">共患病</span>
+        <span class="info-value">无</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">治疗</span>
+        <span class="info-value">舍曲林 50mg qd，心理治疗建议</span>
+      </div>
+      <div class="info-row" style="border-bottom:none;">
+        <span class="info-label">TESS</span>
+        <span class="info-value">恶心</span>
+      </div>
+    </div>
+
+    <!-- 风险评估 -->
+    <div class="bg-white rounded-card shadow-card p-4 mb-4">
+      <h4 class="text-sm font-semibold mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-shield-halved text-primary text-xs"></i> 风险评估
+      </h4>
+      <div class="info-row">
+        <span class="info-label">风险评估</span>
+        <span class="info-value">自伤</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">风险等级</span>
+        <span class="info-value">
+          <span class="px-2 py-0.5 text-xs rounded bg-error-bg text-error border border-error-border">极高</span>
+        </span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">资源</span>
+        <span class="info-value">少</span>
+      </div>
+      <div class="info-row" style="border-bottom:none;">
+        <span class="info-label">是否预警</span>
+        <span class="info-value text-error font-medium">是</span>
+      </div>
+    </div>
+
+    <!-- 联系信息 -->
+    <div class="bg-white rounded-card shadow-card p-4 mb-4">
+      <h4 class="text-sm font-semibold mb-2 flex items-center gap-2">
+        <i class="fa-solid fa-address-book text-primary text-xs"></i> 联系信息
+      </h4>
+      <div class="info-row">
+        <span class="info-label">联系方式</span>
+        <span class="info-value">138****5678</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">家长姓名</span>
+        <span class="info-value">张某某</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">家长电话</span>
+        <span class="info-value">139****8765</span>
+      </div>
+      <div class="info-row" style="border-bottom:none;">
+        <span class="info-label">备注</span>
+        <span class="info-value">辅导员已知情，建议密切关注</span>
+      </div>
+    </div>
+
+    <!-- 心理中心反馈 -->
+    <div class="bg-white rounded-card shadow-card p-4 mb-4">
+      <h4 class="text-sm font-semibold mb-3 flex items-center gap-2">
+        <i class="fa-solid fa-comment-dots text-primary text-xs"></i> 心理中心反馈
+      </h4>
+      <div class="bg-primary-light rounded-card p-3">
+        <p class="text-sm text-text-primary leading-relaxed">已安排心理危机干预，建议启动三级预警机制，通知学院辅导员及家长。建议定期复诊，每周一次心理咨询。</p>
+        <div class="flex justify-between items-center mt-3 pt-2 border-t border-blue-100">
+          <span class="text-xs text-text-muted">反馈人：刘老师</span>
+          <span class="text-xs text-text-muted">2026-05-18 14:30</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-primary-light shadow-top safe-bottom" style="max-width:375px;margin:0 auto;">
+    <div class="flex justify-around items-center h-[60px]">
+      <a href="app-home.html" class="flex flex-col items-center gap-1 text-text-muted">
+        <i class="fa-solid fa-house text-lg"></i>
+        <span class="text-[11px]">首页</span>
+      </a>
+      <a href="app-report-form.html" class="flex flex-col items-center gap-1 text-text-muted">
+        <i class="fa-solid fa-file-medical text-lg"></i>
+        <span class="text-[11px]">填报</span>
+      </a>
+      <a href="app-warning-list.html" class="flex flex-col items-center gap-1 text-text-muted">
+        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+        <span class="text-[11px]">预警</span>
+      </a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

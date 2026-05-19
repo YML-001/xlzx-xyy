@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>心理中心 - 已反馈记录</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3087CC',
+            'primary-light': '#E3F1F9',
+            'primary-dark': '#006DAD',
+            success: '#1BB975',
+            'success-bg': '#E8FCF4',
+            'success-border': '#A7F3D0',
+            warning: '#F29100',
+            'warning-bg': '#FFF5E5',
+            'warning-border': '#FFE0B3',
+            error: '#DF2027',
+            'error-bg': '#FCE8EA',
+            'error-border': '#F6BCBE',
+            'text-primary': '#3C444F',
+            'text-secondary': '#696F7D',
+            'text-muted': '#9096A2',
+            placeholder: '#ABB0BA',
+            border: '#C8CAD1',
+            'page-bg': '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ["'OPPOSans'", '-apple-system', "'PingFang SC'", "'Microsoft YaHei'", 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(0,0,0,0.06)',
+            top: '0 -1px 4px rgba(0,0,0,0.06)',
+          },
+          borderRadius: { card: '8px' }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { background: #E3F1F9; }
+    body { font-family: 'OPPOSans', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #FAFAFA; color: #3C444F; }
+    .phone-shell {
+      width: 375px; min-height: 100vh; margin: 0 auto; position: relative;
+      background: #FAFAFA; box-shadow: 0 0 40px rgba(0,0,0,0.12);
+    }
+    @media (min-width: 500px) {
+      html { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+      .phone-shell { min-height: 812px; border-radius: 32px; overflow: hidden; margin: 20px auto; border: 8px solid #1a1a1a; }
+    }
+    @media (max-width: 499px) { .phone-shell { width: 100%; } }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  </style>
+</head>
+<body>
+<div class="phone-shell">
+  <!-- 顶部导航 -->
+  <div class="bg-white px-4 pt-12 pb-4 border-b border-primary-light flex items-center">
+    <a href="app-home-admin.html" class="mr-3 text-text-secondary">
+      <i class="fa-solid fa-chevron-left"></i>
+    </a>
+    <h1 class="text-lg font-medium flex-1 text-center pr-6">已反馈记录</h1>
+  </div>
+
+  <!-- 筛选标签 -->
+  <div class="px-4 py-3 flex gap-2">
+    <button class="px-4 py-1.5 rounded-full text-xs bg-primary text-white">全部</button>
+    <button class="px-4 py-1.5 rounded-full text-xs bg-white text-text-secondary border border-border">本周</button>
+    <button class="px-4 py-1.5 rounded-full text-xs bg-white text-text-secondary border border-border">本月</button>
+  </div>
+
+  <!-- 已反馈列表 -->
+  <div class="px-4 space-y-3 pb-6">
+    <!-- 卡片1 -->
+    <a href="app-data-detail.html" class="bg-white rounded-card p-4 shadow-card block">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="font-medium text-sm">张同学</span>
+          <span class="px-2 py-0.5 rounded text-[10px] bg-warning-bg text-warning border border-warning-border">高</span>
+        </div>
+        <span class="text-[11px] text-text-muted">2024-03-14</span>
+      </div>
+      <p class="text-xs text-text-secondary mb-2">诊断：抑郁发作（中度）</p>
+      <div class="bg-primary-light rounded p-2">
+        <p class="text-xs text-primary-dark line-clamp-1">建议加强关注，协调辅导员每周沟通一次，关注...</p>
+      </div>
+    </a>
+
+    <!-- 卡片2 -->
+    <a href="app-data-detail.html" class="bg-white rounded-card p-4 shadow-card block">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="font-medium text-sm">刘同学</span>
+          <span class="px-2 py-0.5 rounded text-[10px] bg-error-bg text-error border border-error-border">极高</span>
+        </div>
+        <span class="text-[11px] text-text-muted">2024-03-13</span>
+      </div>
+      <p class="text-xs text-text-secondary mb-2">诊断：双相情感障碍</p>
+      <div class="bg-primary-light rounded p-2">
+        <p class="text-xs text-primary-dark line-clamp-1">紧急关注，已通知学院启动危机干预流程，安排...</p>
+      </div>
+    </a>
+
+    <!-- 卡片3 -->
+    <a href="app-data-detail.html" class="bg-white rounded-card p-4 shadow-card block">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="font-medium text-sm">陈同学</span>
+          <span class="px-2 py-0.5 rounded text-[10px] bg-primary-light text-primary border border-primary">中</span>
+        </div>
+        <span class="text-[11px] text-text-muted">2024-03-12</span>
+      </div>
+      <p class="text-xs text-text-secondary mb-2">诊断：焦虑状态</p>
+      <div class="bg-primary-light rounded p-2">
+        <p class="text-xs text-primary-dark line-clamp-1">常规关注即可，建议继续心理咨询，辅导员定期...</p>
+      </div>
+    </a>
+
+    <!-- 卡片4 -->
+    <a href="app-data-detail.html" class="bg-white rounded-card p-4 shadow-card block">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="font-medium text-sm">吴同学</span>
+          <span class="px-2 py-0.5 rounded text-[10px] bg-success-bg text-success border border-success-border">低</span>
+        </div>
+        <span class="text-[11px] text-text-muted">2024-03-11</span>
+      </div>
+      <p class="text-xs text-text-secondary mb-2">诊断：睡眠障碍</p>
+      <div class="bg-primary-light rounded p-2">
+        <p class="text-xs text-primary-dark line-clamp-1">情况稳定，建议保持规律作息，下次复诊后再评...</p>
+      </div>
+    </a>
+
+    <!-- 卡片5 -->
+    <a href="app-data-detail.html" class="bg-white rounded-card p-4 shadow-card block">
+      <div class="flex items-center justify-between mb-2">
+        <div class="flex items-center gap-2">
+          <span class="font-medium text-sm">郑同学</span>
+          <span class="px-2 py-0.5 rounded text-[10px] bg-warning-bg text-warning border border-warning-border">高</span>
+        </div>
+        <span class="text-[11px] text-text-muted">2024-03-10</span>
+      </div>
+      <p class="text-xs text-text-secondary mb-2">诊断：PTSD</p>
+      <div class="bg-primary-light rounded p-2">
+        <p class="text-xs text-primary-dark line-clamp-1">已安排专项心理辅导，建议与家长保持沟通，密...</p>
+      </div>
+    </a>
+  </div>
+</div>
+</body>
+</html>

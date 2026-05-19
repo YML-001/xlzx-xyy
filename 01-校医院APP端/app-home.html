@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校医院首页 - 心理中心</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3087CC',
+            'primary-light': '#E3F1F9',
+            'primary-dark': '#006DAD',
+            success: '#1BB975',
+            'success-bg': '#E8FCF4',
+            'success-border': '#A7F3D0',
+            warning: '#F29100',
+            'warning-bg': '#FFF5E5',
+            'warning-border': '#FFE0B3',
+            error: '#DF2027',
+            'error-bg': '#FCE8EA',
+            'error-border': '#F6BCBE',
+            'text-primary': '#3C444F',
+            'text-secondary': '#696F7D',
+            'text-muted': '#9096A2',
+            placeholder: '#ABB0BA',
+            border: '#C8CAD1',
+            'page-bg': '#FAFAFA',
+          },
+          fontFamily: {
+            sans: ["'OPPOSans'", '-apple-system', "'PingFang SC'", "'Microsoft YaHei'", 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(0,0,0,0.06)',
+            top: '0 -1px 4px rgba(0,0,0,0.06)',
+          },
+          borderRadius: { card: '8px' }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { background: #E3F1F9; }
+    body { font-family: 'OPPOSans', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #FAFAFA; color: #3C444F; }
+    .phone-shell {
+      width: 375px; min-height: 100vh; margin: 0 auto; position: relative;
+      background: #FAFAFA; box-shadow: 0 0 40px rgba(0,0,0,0.12);
+    }
+    @media (min-width: 500px) {
+      html { display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; }
+      .phone-shell { min-height: 812px; border-radius: 32px; overflow: hidden; margin: 20px auto; border: 8px solid #1a1a1a; }
+    }
+    @media (max-width: 499px) { .phone-shell { width: 100%; } }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  </style>
+</head>
+<body>
+<div class="phone-shell">
+  <!-- 顶部问候区 -->
+  <div class="bg-primary px-5 pt-12 pb-6 text-white">
+    <div class="flex justify-between items-start">
+      <div>
+        <p class="text-sm opacity-80">上午好</p>
+        <h1 class="text-lg font-semibold mt-1">你好，向慧医生</h1>
+      </div>
+      <div class="relative mt-1">
+        <i class="fa-solid fa-bell text-xl"></i>
+        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-error rounded-full border-2 border-primary"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 快捷操作 -->
+  <div class="px-4 -mt-4">
+    <div class="bg-white rounded-card shadow-card p-4">
+      <div class="grid grid-cols-3 gap-3">
+        <a href="app-report-form.html" class="flex flex-col items-center gap-2 py-2">
+          <div class="w-10 h-10 bg-primary-light rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-plus text-primary"></i>
+          </div>
+          <span class="text-xs text-text-secondary">新建填报</span>
+        </a>
+        <a href="app-report-list.html" class="flex flex-col items-center gap-2 py-2">
+          <div class="w-10 h-10 bg-success-bg rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-clipboard-list text-success"></i>
+          </div>
+          <span class="text-xs text-text-secondary">填报记录</span>
+        </a>
+        <a href="app-warning-list.html" class="flex flex-col items-center gap-2 py-2">
+          <div class="w-10 h-10 bg-warning-bg rounded-full flex items-center justify-center">
+            <i class="fa-solid fa-triangle-exclamation text-warning"></i>
+          </div>
+          <span class="text-xs text-text-secondary">预警学生</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 今日概览 -->
+  <div class="px-4 mt-4">
+    <h2 class="text-sm font-semibold text-text-primary mb-3">今日概览</h2>
+    <div class="grid grid-cols-3 gap-2">
+      <div class="bg-white rounded-card shadow-card p-3 text-center">
+        <p class="text-xl font-bold text-primary">8</p>
+        <p class="text-[10px] text-text-muted mt-1">今日就诊</p>
+      </div>
+      <div class="bg-white rounded-card shadow-card p-3 text-center">
+        <p class="text-xl font-bold text-warning">3</p>
+        <p class="text-[10px] text-text-muted mt-1">今日预警</p>
+      </div>
+      <div class="bg-white rounded-card shadow-card p-3 text-center">
+        <p class="text-xl font-bold text-text-primary">56</p>
+        <p class="text-[10px] text-text-muted mt-1">本月累计</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 最近填报 -->
+  <div class="px-4 mt-4 pb-24">
+    <div class="flex justify-between items-center mb-3">
+      <h2 class="text-sm font-semibold text-text-primary">最近填报</h2>
+      <a href="app-report-list.html" class="text-xs text-primary">查看全部</a>
+    </div>
+
+    <div class="space-y-3">
+      <!-- 记录1 -->
+      <a href="app-report-detail.html" class="block bg-white rounded-card shadow-card p-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-sm">张同学</span>
+              <span class="px-1.5 py-0.5 text-[10px] rounded bg-error-bg text-error border border-error-border">极高</span>
+            </div>
+            <p class="text-xs text-text-muted mt-1.5">抑郁发作</p>
+          </div>
+          <span class="text-[10px] text-text-muted">10:30</span>
+        </div>
+      </a>
+
+      <!-- 记录2 -->
+      <a href="app-report-detail.html" class="block bg-white rounded-card shadow-card p-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-sm">李同学</span>
+              <span class="px-1.5 py-0.5 text-[10px] rounded bg-warning-bg text-warning border border-warning-border">高</span>
+            </div>
+            <p class="text-xs text-text-muted mt-1.5">焦虑抑郁状态</p>
+          </div>
+          <span class="text-[10px] text-text-muted">09:15</span>
+        </div>
+      </a>
+
+      <!-- 记录3 -->
+      <a href="app-report-detail.html" class="block bg-white rounded-card shadow-card p-4">
+        <div class="flex justify-between items-start">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-medium text-sm">王同学</span>
+              <span class="px-1.5 py-0.5 text-[10px] rounded bg-primary-light text-primary border border-blue-200">中</span>
+            </div>
+            <p class="text-xs text-text-muted mt-1.5">睡眠障碍</p>
+          </div>
+          <span class="text-[10px] text-text-muted">昨日 16:40</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <div class="fixed bottom-0 left-0 right-0 bg-white border-t border-primary-light shadow-top safe-bottom" style="max-width:375px;margin:0 auto;">
+    <div class="flex justify-around items-center h-[60px]">
+      <a href="app-home.html" class="flex flex-col items-center gap-1 text-primary">
+        <i class="fa-solid fa-house text-lg"></i>
+        <span class="text-[11px] font-medium">首页</span>
+      </a>
+      <a href="app-report-form.html" class="flex flex-col items-center gap-1 text-text-muted">
+        <i class="fa-solid fa-file-medical text-lg"></i>
+        <span class="text-[11px]">填报</span>
+      </a>
+      <a href="app-warning-list.html" class="flex flex-col items-center gap-1 text-text-muted">
+        <i class="fa-solid fa-triangle-exclamation text-lg"></i>
+        <span class="text-[11px]">预警</span>
+      </a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
